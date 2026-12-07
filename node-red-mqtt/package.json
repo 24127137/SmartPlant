@@ -1,0 +1,10 @@
+{
+  "name": "esp32-mqtt-starter",
+  "version": "1.0.0",
+  "description": "Node-RED MQTT flow for the ESP32 Arduino starter sketch",
+  "private": true,
+  "dependencies": {
+    "@flowfuse/node-red-dashboard": "^1.35.0",
+    "node-red-contrib-postgresql": "^0.16.2"
+  }
+}

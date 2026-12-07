@@ -1,0 +1,89 @@
+bool publishMessage(const char *topic, const char *payload, bool retained) {
+  Serial.printf("[%s] %s\n", topic, payload);
+  return mqtt.connected() && mqtt.publish(topic, payload, retained);
+}
+
+void publishTelemetry() {
+  char payload[256];
+  snprintf(
+    payload,
+    sizeof(payload),
+    "{\"water\":%d,\"soil\":%d,\"pump\":%s,\"led\":%s,"
+    "\"water_alarm\":%s,\"pump_fault\":%s}",
+    waterLevel,
+    soilMoisture,
+    pumpRunning ? "true" : "false",
+    ledEnabled ? "true" : "false",
+    waterAlarm ? "true" : "false",
+    pumpFault ? "true" : "false"
+  );
+  publishMessage(TOPIC_TELEMETRY, payload, true);
+}
+
+void publishHistory() {
+  char payload[128];
+  snprintf(payload, sizeof(payload), "{\"soil\":%d,\"water\":%d}", soilMoisture, waterLevel);
+  publishMessage(TOPIC_HISTORY, payload);
+}
+
+void mqttCallback(char *topic, byte *payload, unsigned int length) {
+  String message;
+  message.reserve(length);
+  for (unsigned int i = 0; i < length; i++) {
+    message += static_cast<char>(payload[i]);
+  }
+  message.trim();
+  message.toUpperCase();
+
+  if (strcmp(topic, TOPIC_LED_SET) == 0) {
+    if (message == "ON" || message == "1") {
+      setLED(true);
+    } else if (message == "OFF" || message == "0") {
+      setLED(false);
+    }
+  } else if (strcmp(topic, TOPIC_FLOW_CHECK) == 0 && message == "CHECK") {
+    publishTelemetry();
+  }
+}
+
+void maintainConnection() {
+  if (mqtt.connected() && WiFi.status() == WL_CONNECTED) {
+    mqtt.loop();
+    return;
+  }
+
+  if (millis() - lastReconnect < RECONNECT_INTERVAL) {
+    return;
+  }
+  lastReconnect = millis();
+
+  if (WiFi.status() != WL_CONNECTED) {
+    WiFi.reconnect();
+    return;
+  }
+
+  char clientId[40];
+  snprintf(clientId, sizeof(clientId), "irrigation-%llX",
+           static_cast<unsigned long long>(ESP.getEfuseMac()));
+
+  const bool connected = mqtt.connect(
+    clientId,
+    TOPIC_STATUS,
+    0,
+    true,
+    "offline"
+  );
+
+  if (!connected) {
+    Serial.printf("MQTT connection failed, state=%d\n", mqtt.state());
+    return;
+  }
+
+  Serial.println("MQTT connected");
+  mqtt.subscribe(TOPIC_LED_SET);
+  mqtt.subscribe(TOPIC_FLOW_CHECK);
+  publishMessage(TOPIC_STATUS, "online", true);
+  publishMessage(TOPIC_LED_STATE, ledEnabled ? "ON" : "OFF", true);
+  publishMessage(TOPIC_PUMP, pumpRunning ? "ON" : "OFF", true);
+  publishTelemetry();
+}
