@@ -691,7 +691,8 @@
         "y": 440,
         "wires": [
             [
-                "1c88655653908add"
+                "1c88655653908add",
+                "ad79a32a1739fc77"
             ],
             [
                 "06fd8e524b90669f"
@@ -708,8 +709,8 @@
         "outputs": 1,
         "inputMode": "payload",
         "actions": [],
-        "x": 750,
-        "y": 500,
+        "x": 730,
+        "y": 620,
         "wires": [
             []
         ]
@@ -732,8 +733,8 @@
         "raw": false,
         "className": "",
         "name": "WRONG",
-        "x": 720,
-        "y": 640,
+        "x": 680,
+        "y": 760,
         "wires": [
             []
         ]
@@ -786,8 +787,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 660,
-        "y": 440,
+        "x": 700,
+        "y": 480,
         "wires": [
             [
                 "7c4bc2f3673238db"
@@ -806,8 +807,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 660,
-        "y": 560,
+        "x": 620,
+        "y": 680,
         "wires": [
             [
                 "1f316a397eaaa655"
@@ -819,7 +820,7 @@
         "type": "postgresql",
         "z": "db05b29f70b068ba",
         "name": "",
-        "query": "SELECT email, password\nFROM public.user_data\nWHERE email = $1\nAND password = $2\nLIMIT 1;",
+        "query": "SELECT id, email\nFROM public.user_data\nWHERE email = $1\nAND password = $2\nLIMIT 1;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
@@ -886,6 +887,24 @@
         "pointerupPayloadType": "str",
         "x": 140,
         "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ad79a32a1739fc77",
+        "type": "function",
+        "z": "db05b29f70b068ba",
+        "name": "SET USER",
+        "func": "global.set('currentUserId', msg.payload[0].id);\nglobal.set('currentUserEmail', msg.userEmail);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 440,
         "wires": [
             []
         ]
@@ -1088,7 +1107,7 @@
         "type": "function",
         "z": "dc10439e34cee992",
         "name": "Check data",
-        "func": "const email = String(msg.payload.email);\nconst password = msg.payload.password;\nconst repass = msg.payload.rep_pass;\n\nif (password == repass) {\n    msg.userEmail = email;\n    msg.userPass = password;\n    msg.params = [email];\n    return msg;\n}\nelse {\n    msg.payload = \"Reentered password incorrect\";\n    return msg;\n}\n",
+        "func": "const email = String(msg.payload.email);\nconst password = msg.payload.password;\nconst repass = msg.payload.rep_pass;\n\nif (password != repass) {\n    msg.payload = \"Reentered password incorrect\";\n    return [null, msg];\n}\n\nmsg.userEmail = email;\nmsg.userPass = password;\nmsg.params = [email];\nreturn [msg, null]; ",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1241,7 +1260,7 @@
         "type": "postgresql",
         "z": "dc10439e34cee992",
         "name": "",
-        "query": "INSERT INTO public.user_data\nVALUES ($1, $2);",
+        "query": "INSERT INTO public.user_data (email, password)\nVALUES ($1, $2);",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
@@ -1335,7 +1354,7 @@
         "className": "{{msg.payload}} %",
         "value": "payload",
         "valueType": "msg",
-        "x": 690,
+        "x": 870,
         "y": 200,
         "wires": []
     },
@@ -1381,7 +1400,7 @@
         "y": 140,
         "wires": [
             [
-                "1fc03514ded26715"
+                "b9bddc4fc1aea93f"
             ]
         ]
     },
@@ -1395,7 +1414,7 @@
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 450,
+        "x": 630,
         "y": 140,
         "wires": [
             [
@@ -1416,7 +1435,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 520,
+        "x": 700,
         "y": 200,
         "wires": [
             [
@@ -1442,10 +1461,10 @@
         "color": "#717171",
         "wrapText": false,
         "className": "{{msg.payload}}",
-        "value": "payload",
+        "value": "$2",
         "valueType": "msg",
-        "x": 710,
-        "y": 340,
+        "x": 550,
+        "y": 320,
         "wires": []
     },
     {
@@ -1460,72 +1479,45 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 700,
+        "x": 880,
         "y": 140,
         "wires": []
     },
     {
-        "id": "5f08f753c1918dbd",
-        "type": "inject",
+        "id": "411da7bcc835abe8",
+        "type": "mqtt in",
         "z": "e996935d1143d4da",
-        "name": "Lấy data từ postgres",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "30",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "2",
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 220,
-        "y": 280,
+        "name": "MQTT IN",
+        "topic": "plant/+/tank",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "6d08acfb402d5b2b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 240,
         "wires": [
             [
-                "83b4a14ea76d150c"
+                "85394004e95a4f1a"
             ]
         ]
     },
     {
-        "id": "83b4a14ea76d150c",
-        "type": "postgresql",
-        "z": "e996935d1143d4da",
-        "name": "",
-        "query": "SELECT water_lv, created\nFROM public.tank_log\nORDER BY created DESC\nLIMIT 1;",
-        "postgreSQLConfig": "989864e47a43aaf0",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 450,
-        "y": 280,
-        "wires": [
-            [
-                "07f708e5888a9c31",
-                "21151f463803c452"
-            ]
-        ]
-    },
-    {
-        "id": "07f708e5888a9c31",
+        "id": "85394004e95a4f1a",
         "type": "function",
         "z": "e996935d1143d4da",
-        "name": "function 3",
-        "func": "const rows = msg.payload;\n\nif (rows.length == 0) {\n    msg.payload = \"Chưa có dữ liệu.\";\n    return msg;\n}\n\nconst water = rows[0].water_lv;\nmsg.payload = water + '%';\n\nreturn msg;",
+        "name": "Chuẩn hóa Data từ MQTT",
+        "func": "const userId = msg.topic.split('/')[1];\nconst tank = Number(msg.payload);\n\nmsg.params = [userId, tank];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 520,
-        "y": 340,
+        "x": 270,
+        "y": 320,
         "wires": [
             [
                 "a05187d15f5a12da"
@@ -1533,7 +1525,28 @@
         ]
     },
     {
-        "id": "21151f463803c452",
+        "id": "b9bddc4fc1aea93f",
+        "type": "function",
+        "z": "e996935d1143d4da",
+        "name": "TIMF USER",
+        "func": "const userId = global.get('currentUserId');\n\nif (!userId) {\n    msg.payload = 'Chưa đăng nhập';\n    return [null, msg];     \n}\n\nmsg.params = [userId];     \nreturn [msg, null];         ",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 140,
+        "wires": [
+            [
+                "1fc03514ded26715",
+                "60b2c327259e83ce"
+            ]
+        ]
+    },
+    {
+        "id": "60b2c327259e83ce",
         "type": "debug",
         "z": "e996935d1143d4da",
         "name": "debug 6",
@@ -1544,17 +1557,17 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 700,
-        "y": 280,
+        "x": 620,
+        "y": 80,
         "wires": []
     },
     {
         "id": "0916077df4da4382",
         "type": "ui-button",
         "z": "053cd28f0812c913",
-        "group": "82b70d9a8fccebe7",
+        "group": "31f0d415cc55b2a0",
         "name": "",
-        "label": "Check current tank level",
+        "label": "Turn on light",
         "order": 1,
         "width": "6",
         "height": "2",
@@ -1579,49 +1592,12 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 190,
+        "x": 150,
         "y": 240,
         "wires": [
             [
                 "cae01c791f3e032a"
             ]
-        ]
-    },
-    {
-        "id": "40d2531a13b812fb",
-        "type": "ui-button",
-        "z": "053cd28f0812c913",
-        "group": "31f0d415cc55b2a0",
-        "name": "",
-        "label": "Water plant",
-        "order": 1,
-        "width": "6",
-        "height": "2",
-        "emulateClick": false,
-        "tooltip": "",
-        "color": "",
-        "bgcolor": "",
-        "className": "",
-        "icon": "",
-        "iconPosition": "left",
-        "payload": "1",
-        "payloadType": "str",
-        "topic": "topic",
-        "topicType": "msg",
-        "buttonColor": "",
-        "textColor": "",
-        "iconColor": "",
-        "enableClick": true,
-        "enablePointerdown": false,
-        "pointerdownPayload": "",
-        "pointerdownPayloadType": "str",
-        "enablePointerup": false,
-        "pointerupPayload": "",
-        "pointerupPayloadType": "str",
-        "x": 130,
-        "y": 480,
-        "wires": [
-            []
         ]
     },
     {
@@ -1654,7 +1630,7 @@
         "z": "053cd28f0812c913",
         "name": "Tank level",
         "group": "82b70d9a8fccebe7",
-        "order": 2,
+        "order": 1,
         "value": "payload",
         "valueType": "msg",
         "width": "6",
@@ -1713,7 +1689,7 @@
         "type": "mqtt in",
         "z": "053cd28f0812c913",
         "name": "MQTT IN",
-        "topic": ".",
+        "topic": "plant/+/tank",
         "qos": "2",
         "datatype": "auto-detect",
         "broker": "6d08acfb402d5b2b",
@@ -1734,7 +1710,7 @@
         "type": "function",
         "z": "053cd28f0812c913",
         "name": "Chuẩn hóa Data từ MQTT",
-        "func": "\nreturn msg;",
+        "func": "const userId = msg.topic.split('/')[1];\nconst tank = Number(msg.payload);\n\nmsg.params = [userId, tank];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1745,7 +1721,8 @@
         "y": 140,
         "wires": [
             [
-                "032984d6ab658084"
+                "032984d6ab658084",
+                "8eb74d962c5cf28e"
             ]
         ]
     },
@@ -1773,9 +1750,9 @@
         "id": "60eec7034095099d",
         "type": "mqtt out",
         "z": "053cd28f0812c913",
-        "name": "GỬI YC ĐO",
+        "name": "GỬI YC BẬT ĐÈN",
         "topic": "",
-        "qos": "",
+        "qos": "2",
         "retain": "",
         "respTopic": "",
         "contentType": "",
@@ -1783,9 +1760,25 @@
         "correl": "",
         "expiry": "",
         "broker": "6d08acfb402d5b2b",
-        "x": 650,
+        "x": 670,
         "y": 340,
         "wires": []
+    },
+    {
+        "id": "8eb74d962c5cf28e",
+        "type": "postgresql",
+        "z": "053cd28f0812c913",
+        "name": "",
+        "query": "INSERT INTO public.moisture_log (user_id, moist)\nVALUES ($1, $2);",
+        "postgreSQLConfig": "989864e47a43aaf0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 570,
+        "y": 80,
+        "wires": [
+            []
+        ]
     },
     {
         "id": "e759549d55d1c2e2",
@@ -1897,8 +1890,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 170,
-        "y": 240,
+        "x": 250,
+        "y": 60,
         "wires": [
             []
         ]
@@ -1910,7 +1903,7 @@
         "name": "",
         "group": "a266b01684e9d85a",
         "order": 1,
-        "value": "payload",
+        "value": "payload[0].water_lv",
         "valueType": "msg",
         "width": "12",
         "height": "6",
@@ -1957,47 +1950,45 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 560,
-        "y": 140,
+        "x": 900,
+        "y": 240,
         "wires": [
             []
         ]
     },
     {
-        "id": "205c8d42c3399b84",
-        "type": "mqtt in",
-        "z": "56e8efaae55c4295",
-        "name": "MQTT IN",
-        "topic": "#",
-        "qos": "2",
-        "datatype": "auto-detect",
-        "broker": "6d08acfb402d5b2b",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 160,
-        "y": 60,
-        "wires": [
-            [
-                "e65fd902c35cd4f5"
-            ]
-        ]
-    },
-    {
-        "id": "e65fd902c35cd4f5",
+        "id": "9f24856ee619cabf",
         "type": "function",
         "z": "56e8efaae55c4295",
-        "name": "Chuẩn hóa Data từ MQTT",
-        "func": "\nreturn msg;",
+        "name": "TIMF USER",
+        "func": "const userId = global.get('currentUserId');\n\nif (!userId) {\n    msg.payload = 'Chưa đăng nhập';\n    return [null, msg];     \n}\n\nmsg.params = [userId];     \nreturn [msg, null];         ",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 270,
-        "y": 140,
+        "x": 490,
+        "y": 240,
+        "wires": [
+            [
+                "328e69b3cd7ab0f9",
+                "57d7373534a00e7d"
+            ]
+        ]
+    },
+    {
+        "id": "328e69b3cd7ab0f9",
+        "type": "postgresql",
+        "z": "56e8efaae55c4295",
+        "name": "",
+        "query": "SELECT water_lv, created\nFROM public.tank_log\nORDER BY created DESC\nLIMIT 1;",
+        "postgreSQLConfig": "989864e47a43aaf0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 710,
+        "y": 240,
         "wires": [
             [
                 "cda0b4bbe4c62eba"
@@ -2005,7 +1996,52 @@
         ]
     },
     {
-        "id": "d4ff341240f7f4e2",
+        "id": "57d7373534a00e7d",
+        "type": "debug",
+        "z": "56e8efaae55c4295",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "90ff1f62a769493f",
+        "type": "inject",
+        "z": "56e8efaae55c4295",
+        "name": "Lấy data từ postgres",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 240,
+        "wires": [
+            [
+                "9f24856ee619cabf"
+            ]
+        ]
+    },
+    {
+        "id": "ea0e45b065f91cd8",
         "type": "global-config",
         "env": [],
         "modules": {
