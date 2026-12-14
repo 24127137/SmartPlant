@@ -6,12 +6,16 @@ int readADC(int pin) {
   return total / 8;
 }
 
+int mapSensorPercent(int raw, int rawAtZeroPercent, int rawAtHundredPercent) {
+  return constrain(map(raw, rawAtZeroPercent, rawAtHundredPercent, 0, 100), 0, 100);
+}
+
 void readSensors() {
   const int waterRaw = readADC(WATER_PIN);
   const int soilRaw = readADC(SOIL_PIN);
 
-  waterLevel = constrain(map(waterRaw, 0, 4095, 0, 100), 0, 100);
-  soilMoisture = constrain(map(soilRaw, 0, 4095, 0, 100), 0, 100);
+  waterLevel = mapSensorPercent(waterRaw, WATER_EMPTY_ADC, WATER_FULL_ADC);
+  soilMoisture = mapSensorPercent(soilRaw, SOIL_DRY_ADC, SOIL_WET_ADC);
 }
 
 void checkWaterLevel() {
