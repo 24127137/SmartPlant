@@ -557,9 +557,8 @@
         "type": "global-config",
         "env": [],
         "modules": {
-            "@flowfuse/node-red-dashboard": "1.38.0",
-            "node-red-contrib-postgresql": "0.16.2",
-            "node-red-contrib-postgrestor-next": "0.5.2"
+            "@flowfuse/node-red-dashboard": "1.39.0",
+            "node-red-contrib-postgresql": "0.16.2"
         }
     },
     {
