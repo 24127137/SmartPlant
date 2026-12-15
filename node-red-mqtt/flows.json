@@ -566,7 +566,7 @@
         "type": "ui-text",
         "z": "2eb33897dd72e143",
         "group": "e052930baefb55b8",
-        "order": 2,
+        "order": 1,
         "width": "12",
         "height": "1",
         "name": "title",
@@ -590,7 +590,7 @@
         "type": "ui-text",
         "z": "2eb33897dd72e143",
         "group": "95c4cce6926cb773",
-        "order": 2,
+        "order": 1,
         "width": "12",
         "height": "1",
         "name": "log in",
@@ -616,7 +616,7 @@
         "name": "",
         "group": "95c4cce6926cb773",
         "label": "",
-        "order": 3,
+        "order": 2,
         "width": "12",
         "height": "6",
         "options": [
@@ -854,7 +854,7 @@
         "group": "95c4cce6926cb773",
         "name": "",
         "label": "Sign Up",
-        "order": 4,
+        "order": 3,
         "width": 0,
         "height": 0,
         "emulateClick": false,
@@ -2029,19 +2029,31 @@
         "segments": [
             {
                 "from": "0",
-                "color": "#ea5353",
+                "color": "#ff0000",
                 "text": "",
                 "textType": "label"
             },
             {
-                "from": "4",
-                "color": "#ffc800",
+                "from": "20",
+                "color": "#ffff00",
                 "text": "",
                 "textType": "label"
             },
             {
-                "from": "7",
+                "from": "40",
                 "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "80",
+                "color": "#ffff00",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "90",
+                "color": "#ff0000",
                 "text": "",
                 "textType": "label"
             }
