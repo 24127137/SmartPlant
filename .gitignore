@@ -14,3 +14,4 @@ node_modules/
 Thumbs.db
 *.swp
 *~
+/node-red-mqtt/flows-old_cred.json

@@ -41,7 +41,7 @@ Co hai MQTT in nhan `plant/+/tank`, mot gauge "Tank level" va cac text/dashboard
   - Firmware doc trung binh 8 mau ADC 12 bit tren GPIO35. ADC 200 tuong ung 0% (can), ADC 2400 tuong ung 100% (day); noi suy tuyen tinh va gioi han ket qua trong 0-100%. Day la moc trong code, chua xac minh tren binh that.
 - [x] Tach thanh cac node: MQTT in -> parse/validate -> PostgreSQL -> dashboard.
 - [x] Ghi muc nuoc vao bang `tank_log` voi dung `user_id`, gia tri va `created`.
-- [ ] Loc du lieu theo nguoi dung dang dang nhap.
+- [x] Loc du lieu theo nguoi dung dang dang nhap.
 - [ ] Them xu ly gia tri loi, MQTT ngat va du lieu cu.
 - [ ] Xac nhan ui gauge/text nhan dung gia tri 0-100 hoac mapping dung.
 - **Phan cong:** Thao, 10 gio.
@@ -80,14 +80,12 @@ Chua thay MQTT input do am dat, Switch nguong, MQTT output pump va chan an toan.
 
 ## F04 - Luu do am dat moi 1 gio len Supabase
 
-Trang thai: Thieu/Mot phan.
+Trang thai: Da them flow ghi theo gio; chua nghiem thu tren Supabase.
 
-Co INSERT vao `public.moisture_log (user_id, moist)`, nhung khong thay MQTT do am dat rieng hoac scheduler 1 gio; flow nay co the dang nham payload muc nuoc voi cot do am.
-
-- [ ] Them MQTT in do am dat rieng va tach khoi flow muc nuoc.
-- [ ] Sua/cache gia tri `moist` theo dong input dung.
-- [ ] Them Inject/Scheduler chay moi 1 gio hoac trigger co gio dong bo.
-- [ ] Ghi dung mot dong moi gio cho moi user.
+- [x] Them MQTT in do am dat rieng va tach khoi flow muc nuoc.
+- [x] Sua/cache gia tri `moist` theo dong input dung.
+- [x] Them Inject/Scheduler chay moi 1 gio hoac trigger co gio dong bo.
+- [x] Ghi dung mot dong moi gio cho moi user co mau moi (mot ESP32 gan voi GROUP3_USER_ID).
 - [ ] Xac minh schema: `moisture_log(user_id, moist, created)`.
 - [ ] Tranh ghi trung lap neu flow reconnect hoac restart.
 - [ ] Them retry va log loi DB co bo loc user.

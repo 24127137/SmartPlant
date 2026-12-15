@@ -54,7 +54,9 @@
         "includeClientData": true,
         "acceptsClientConfig": [
             "ui-notification",
-            "ui-control"
+            "ui-control",
+            "ui-text",
+            "ui-gauge"
         ],
         "showPathInSidebar": false,
         "headerContent": "page",
@@ -578,6 +580,16 @@
         "tab": ""
     },
     {
+        "id": "ea0e45b065f91cd8",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.38.0",
+            "node-red-contrib-postgresql": "0.16.2",
+            "node-red-contrib-postgrestor-next": "0.5.2"
+        }
+    },
+    {
         "id": "d4eaca3e30cb9263",
         "type": "ui-text",
         "z": "db05b29f70b068ba",
@@ -698,7 +710,8 @@
         "wires": [
             [
                 "1c88655653908add",
-                "ad79a32a1739fc77"
+                "ad79a32a1739fc77",
+                "630fa839eed843a3"
             ],
             [
                 "06fd8e524b90669f"
@@ -718,7 +731,9 @@
         "x": 730,
         "y": 620,
         "wires": [
-            []
+            [
+                "947cb852f0264a12"
+            ]
         ]
     },
     {
@@ -911,6 +926,24 @@
         "libs": [],
         "x": 690,
         "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "947cb852f0264a12",
+        "type": "function",
+        "z": "db05b29f70b068ba",
+        "name": "Forget disconnected viewer",
+        "func": "if (msg.payload !== 'lost' || !msg._client?.socketId) return null;\nconst sessions = global.get('tankSessions') || {};\ndelete sessions[msg._client.socketId];\nglobal.set('tankSessions', sessions);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 620,
         "wires": [
             []
         ]
@@ -1506,19 +1539,6 @@
         ]
     },
     {
-        "id": "85394004e95a4f1a",
-        "type": "link out",
-        "z": "053cd28f0812c913",
-        "name": "Tank level",
-        "links": [
-            "411da7bcc835abe8"
-        ],
-        "x": 750,
-        "y": 160,
-        "wires": [],
-        "mode": "link"
-    },
-    {
         "id": "b9bddc4fc1aea93f",
         "type": "function",
         "z": "e996935d1143d4da",
@@ -1553,6 +1573,19 @@
         "statusType": "auto",
         "x": 620,
         "y": 80,
+        "wires": []
+    },
+    {
+        "id": "85394004e95a4f1a",
+        "type": "link out",
+        "z": "053cd28f0812c913",
+        "name": "Tank level",
+        "mode": "link",
+        "links": [
+            "411da7bcc835abe8"
+        ],
+        "x": 750,
+        "y": 160,
         "wires": []
     },
     {
@@ -1762,7 +1795,7 @@
         "type": "postgresql",
         "z": "053cd28f0812c913",
         "name": "Tank reading",
-        "query": "INSERT INTO public.tank_log (user_id, water_lv, created) VALUES ($1, $2, now()) RETURNING water_lv::integer AS tank;",
+        "query": "INSERT INTO public.tank_log (user_id, water_lv, created) VALUES ($1, $2, now()) RETURNING water_lv::integer AS tank, user_id;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
@@ -1773,6 +1806,152 @@
             [
                 "fa31b10000000002"
             ]
+        ]
+    },
+    {
+        "id": "fa31b10000000001",
+        "type": "mqtt in",
+        "z": "053cd28f0812c913",
+        "name": "Tank (legacy)",
+        "topic": "plant/+/tank",
+        "qos": "2",
+        "datatype": "utf8",
+        "broker": "6d08acfb402d5b2b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 100,
+        "wires": [
+            [
+                "11dca425c14f252b"
+            ]
+        ]
+    },
+    {
+        "id": "fa31b10000000002",
+        "type": "function",
+        "z": "053cd28f0812c913",
+        "name": "Tank → dashboard",
+        "func": "const row = msg.payload[0];\nif (!Number.isInteger(row?.tank)) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, owner] of Object.entries(sessions)) {\n    if (owner === String(row.user_id)) {\n        node.send({payload: row.tank, _client: {socketId}});\n    }\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 160,
+        "wires": [
+            [
+                "032984d6ab658084",
+                "85394004e95a4f1a"
+            ]
+        ]
+    },
+    {
+        "id": "bf04100000000001",
+        "type": "mqtt in",
+        "z": "053cd28f0812c913",
+        "name": "ESP32 soil history",
+        "topic": "irrigation/group3-demo/history",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "6d08acfb402d5b2b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 440,
+        "wires": [
+            [
+                "bf04100000000002"
+            ]
+        ]
+    },
+    {
+        "id": "bf04100000000002",
+        "type": "function",
+        "z": "053cd28f0812c913",
+        "name": "Cache latest soil sample",
+        "func": "const moist = msg.payload?.soil;\nconst owner = env.get('GROUP3_USER_ID');\nif (msg.retain || !owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nflow.set('latestSoil', {owner, moist, received: Date.now()});\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bf04100000000003",
+        "type": "inject",
+        "z": "053cd28f0812c913",
+        "name": "Hourly soil log",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "0 * * * *",
+        "once": false,
+        "onceDelay": "2",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 500,
+        "wires": [
+            [
+                "bf04100000000004"
+            ]
+        ]
+    },
+    {
+        "id": "bf04100000000004",
+        "type": "function",
+        "z": "053cd28f0812c913",
+        "name": "Prepare hourly soil reading",
+        "func": "const sample = flow.get('latestSoil');\nconst hour = Math.floor(Date.now() / 3600000) * 3600000;\nif (!sample || sample.owner !== env.get('GROUP3_USER_ID') || sample.received < hour - 3600000) return null;\nmsg.params = [sample.owner, sample.moist, new Date(hour).toISOString()];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 500,
+        "wires": [
+            [
+                "bf04100000000005"
+            ]
+        ]
+    },
+    {
+        "id": "bf04100000000005",
+        "type": "postgresql",
+        "z": "053cd28f0812c913",
+        "name": "Insert hourly moisture",
+        "query": "INSERT INTO public.moisture_log (user_id, moist, created)\nSELECT $1, $2, $3\nWHERE NOT EXISTS (\n    SELECT 1 FROM public.moisture_log\n    WHERE user_id = $1 AND created = $3\n);",
+        "postgreSQLConfig": "989864e47a43aaf0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 670,
+        "y": 500,
+        "wires": [
+            []
         ]
     },
     {
@@ -1898,7 +2077,7 @@
         "name": "",
         "group": "a266b01684e9d85a",
         "order": 1,
-        "value": "payload[0].water_lv",
+        "value": "payload",
         "valueType": "msg",
         "width": "12",
         "height": "6",
@@ -1956,7 +2135,7 @@
         "type": "function",
         "z": "56e8efaae55c4295",
         "name": "TIMF USER",
-        "func": "const userId = global.get('currentUserId');\n\nif (!userId) {\n    msg.payload = 'Chưa đăng nhập';\n    return [null, msg];     \n}\n\nmsg.params = [userId];     \nreturn [msg, null];         ",
+        "func": "const sessions = global.get('tankSessions') || {};\nfor (const owner of new Set(Object.values(sessions))) {\n    node.send({params: [owner]});\n}\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1967,8 +2146,7 @@
         "y": 240,
         "wires": [
             [
-                "328e69b3cd7ab0f9",
-                "57d7373534a00e7d"
+                "328e69b3cd7ab0f9"
             ]
         ]
     },
@@ -1977,7 +2155,7 @@
         "type": "postgresql",
         "z": "56e8efaae55c4295",
         "name": "",
-        "query": "SELECT water_lv, created\nFROM public.tank_log\nORDER BY created DESC\nLIMIT 1;",
+        "query": "SELECT water_lv::integer AS tank, user_id FROM public.tank_log WHERE user_id = $1 ORDER BY created DESC LIMIT 1;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
@@ -1986,7 +2164,7 @@
         "y": 240,
         "wires": [
             [
-                "cda0b4bbe4c62eba"
+                "89753dcb004335ce"
             ]
         ]
     },
@@ -2036,55 +2214,41 @@
         ]
     },
     {
-        "id": "ea0e45b065f91cd8",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "@flowfuse/node-red-dashboard": "1.38.0",
-            "node-red-contrib-postgresql": "0.16.2",
-            "node-red-contrib-postgrestor-next": "0.5.2"
-        }
-    },
-    {
-        "id": "fa31b10000000001",
-        "type": "mqtt in",
-        "z": "053cd28f0812c913",
-        "name": "Tank (legacy)",
-        "topic": "plant/+/tank",
-        "qos": "2",
-        "datatype": "utf8",
-        "broker": "6d08acfb402d5b2b",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 160,
-        "y": 100,
-        "wires": [
-            [
-                "11dca425c14f252b"
-            ]
-        ]
-    },
-    {
-        "id": "fa31b10000000002",
+        "id": "89753dcb004335ce",
         "type": "function",
-        "z": "053cd28f0812c913",
-        "name": "Tank → dashboard",
-        "func": "const level = msg.payload[0]?.tank;\nif (!Number.isInteger(level)) return null;\nmsg.payload = level;\nreturn msg;",
+        "z": "56e8efaae55c4295",
+        "name": "Tank → Statistic",
+        "func": "const row = msg.payload[0];\nif (!Number.isInteger(row?.tank)) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, owner] of Object.entries(sessions)) {\n    if (owner === String(row.user_id)) {\n        node.send({payload: row.tank, _client: {socketId}});\n    }\n}\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 560,
-        "y": 160,
+        "x": 870,
+        "y": 180,
         "wires": [
             [
-                "032984d6ab658084",
-                "85394004e95a4f1a"
+                "cda0b4bbe4c62eba"
             ]
+        ]
+    },
+    {
+        "id": "630fa839eed843a3",
+        "type": "function",
+        "z": "db05b29f70b068ba",
+        "name": "Track tank viewer",
+        "func": "const socket = msg._client?.socketId;\nif (!socket) return null;\nconst sessions = global.get('tankSessions') || {};\nsessions[socket] = String(msg.payload[0].id);\nglobal.set('tankSessions', sessions);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 760,
+        "wires": [
+            []
         ]
     }
 ]
