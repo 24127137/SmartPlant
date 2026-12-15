@@ -56,7 +56,8 @@
             "ui-notification",
             "ui-control",
             "ui-text",
-            "ui-gauge"
+            "ui-gauge",
+            "ui-chart"
         ],
         "showPathInSidebar": false,
         "headerContent": "page",
@@ -704,7 +705,8 @@
         "y": 620,
         "wires": [
             [
-                "d8e65a9f9bdd18f1"
+                "d8e65a9f9bdd18f1",
+                "soil-link-page"
             ]
         ]
     },
@@ -1637,7 +1639,7 @@
         "className": "{{msg.payload}}",
         "value": "payload",
         "valueType": "msg",
-        "x": 130,
+        "x": 410,
         "y": 520,
         "wires": []
     },
@@ -1933,7 +1935,7 @@
         "type": "postgresql",
         "z": "74a61dd6ef64ec95",
         "name": "Insert hourly moisture",
-        "query": "INSERT INTO public.moisture_log (user_id, moist, created)\nSELECT $1, $2, $3\nWHERE NOT EXISTS (\n    SELECT 1 FROM public.moisture_log\n    WHERE user_id = $1 AND created = $3\n);",
+        "query": "INSERT INTO public.moisture_log (user_id, moist, created)\nSELECT $1, $2, $3\nWHERE NOT EXISTS (\n    SELECT 1 FROM public.moisture_log\n    WHERE user_id = $1 AND created = $3\n) RETURNING user_id;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
@@ -1941,7 +1943,9 @@
         "x": 670,
         "y": 500,
         "wires": [
-            []
+            [
+                "soil-link-insert"
+            ]
         ]
     },
     {
@@ -1956,25 +1960,25 @@
         "category": "topic",
         "categoryType": "msg",
         "xAxisLabel": "",
-        "xAxisProperty": "",
-        "xAxisPropertyType": "timestamp",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
         "xAxisType": "time",
         "xAxisFormat": "",
         "xAxisFormatType": "auto",
         "xmin": "",
         "xmax": "",
-        "yAxisLabel": "",
-        "yAxisProperty": "payload",
-        "yAxisPropertyType": "msg",
+        "yAxisLabel": "%",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
         "ymin": "0",
         "ymax": "100",
         "bins": 10,
-        "action": "append",
+        "action": "replace",
         "stackSeries": false,
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": "12",
+        "removeOlder": "24",
         "removeOlderUnit": "3600",
         "removeOlderPoints": "",
         "colors": [
@@ -2000,8 +2004,8 @@
         "height": "6",
         "className": "",
         "interpolation": "linear",
-        "x": 170,
-        "y": 420,
+        "x": 1010,
+        "y": 500,
         "wires": [
             []
         ]
@@ -2234,5 +2238,117 @@
                 "03863f5ba43ff86c"
             ]
         ]
+    },
+    {
+        "id": "cd30ab8719ef1042",
+        "type": "mqtt in",
+        "z": "74a61dd6ef64ec95",
+        "name": "ESP32 trạng thái đèn",
+        "topic": "led/state",
+        "qos": "2",
+        "datatype": "utf8",
+        "broker": "6d08acfb402d5b2b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 520,
+        "wires": [
+            [
+                "c872cd8691dff0bb"
+            ]
+        ]
+    },
+    {
+        "id": "soil-link-page",
+        "type": "link out",
+        "z": "2eb33897dd72e143",
+        "name": "Soil history: page",
+        "mode": "link",
+        "links": [
+            "soil-history-in"
+        ],
+        "x": 890,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "soil-link-insert",
+        "type": "link out",
+        "z": "74a61dd6ef64ec95",
+        "name": "Soil history: insert",
+        "mode": "link",
+        "links": [
+            "soil-history-in"
+        ],
+        "x": 830,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "soil-history-in",
+        "type": "link in",
+        "name": "Refresh soil history",
+        "z": "5f07db5afb3d0fc5",
+        "x": 120,
+        "y": 500,
+        "wires": [
+            [
+                "soil-viewers"
+            ]
+        ],
+        "links": [
+            "soil-link-page",
+            "soil-link-insert"
+        ]
+    },
+    {
+        "id": "soil-viewers",
+        "type": "function",
+        "name": "Select history viewer",
+        "z": "5f07db5afb3d0fc5",
+        "x": 310,
+        "y": 500,
+        "wires": [
+            [
+                "soil-read"
+            ]
+        ],
+        "outputs": 1,
+        "func": "const sessions = global.get('tankSessions') || {};\nif (msg.payload === 'change' && msg.name === 'Statistic') {\n    const owner = sessions[msg._client?.socketId];\n    if (owner) return {params: [owner], _client: msg._client};\n} else if (Array.isArray(msg.payload) && msg.payload[0]?.user_id != null) {\n    const owner = String(msg.payload[0].user_id);\n    for (const [socketId, user] of Object.entries(sessions)) {\n        if (user === owner) node.send({params: [owner], _client: {socketId}});\n    }\n}\nreturn null;"
+    },
+    {
+        "id": "soil-read",
+        "type": "postgresql",
+        "name": "Soil history: 24 hours",
+        "z": "5f07db5afb3d0fc5",
+        "x": 550,
+        "y": 500,
+        "wires": [
+            [
+                "soil-points"
+            ]
+        ],
+        "postgreSQLConfig": "989864e47a43aaf0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "query": "SELECT created, moist\nFROM public.moisture_log\nWHERE user_id = $1 AND created > now() - interval '24 hours' AND created <= now()\nORDER BY created ASC;"
+    },
+    {
+        "id": "soil-points",
+        "type": "function",
+        "name": "Hourly chart points",
+        "z": "5f07db5afb3d0fc5",
+        "x": 790,
+        "y": 500,
+        "wires": [
+            [
+                "9626a1733e3b4d6e"
+            ]
+        ],
+        "outputs": 1,
+        "func": "if (global.get('tankSessions')?.[msg._client?.socketId] !== msg.params[0]) return null;\nconst points = [];\nlet previous;\nfor (const row of msg.payload) {\n    const x = new Date(row.created).getTime();\n    if (x - previous >= 7200000) points.push({x: previous + 3600000, y: null});\n    points.push({x, y: row.moist == null ? null : Number(row.moist)});\n    previous = x;\n}\nmsg.topic = 'Độ ẩm đất';\nmsg.payload = points;\nreturn msg;"
     }
 ]
