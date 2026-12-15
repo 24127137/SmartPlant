@@ -1,0 +1,16 @@
+# Installed npm dependencies
+node_modules/
+
+# Node-RED per-user settings, runtime state and credentials
+/node-red-mqtt/settings.js
+/node-red-mqtt/.config.*.json
+/node-red-mqtt/.*.backup
+/node-red-mqtt/flows_cred.json
+/node-red-mqtt/context/
+/node-red-mqtt/.sessions.json
+
+# Desktop and editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*~
