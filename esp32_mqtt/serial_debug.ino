@@ -7,9 +7,9 @@ void handleSerial() {
     } else if (command == '0') {
       setLED(false);
     } else if ((command == 'R' || command == 'r') &&
-               !waterAlarm && !pumpRunning) {
-      pumpFault = false;
-      Serial.println("Pump fault cleared");
+               !waterAlarm && !RELAYRunning) {
+      RELAYFault = false;
+      Serial.println("Relay fault cleared");
     }
   }
 }

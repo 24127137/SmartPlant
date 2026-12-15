@@ -8,19 +8,19 @@ void setLED(bool enabled) {
   publishMessage(TOPIC_LED_STATE, enabled ? "ON" : "OFF", true);
 }
 
-void setPump(bool enabled) {
-  if (pumpRunning == enabled) {
+void setRELAY(bool enabled) {
+  if (RELAYRunning == enabled) {
     return;
   }
 
-  pumpRunning = enabled;
-  digitalWrite(PUMP_PIN, enabled ? PUMP_ON : PUMP_OFF);
+  RELAYRunning = enabled;
+  digitalWrite(RELAY_PIN, enabled ? RELAY_ON : RELAY_OFF);
 
   if (enabled) {
-    pumpStartedAt = millis();
+    RELAYStartedAt = millis();
   }
 
-  publishMessage(TOPIC_PUMP, enabled ? "ON" : "OFF", true);
+  publishMessage(TOPIC_RELAY, enabled ? "ON" : "OFF", true);
 }
 
 void sendEvent(const char *event, const char *message) {

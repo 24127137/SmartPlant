@@ -8,14 +8,14 @@ void publishTelemetry() {
   snprintf(
     payload,
     sizeof(payload),
-    "{\"water\":%d,\"soil\":%d,\"pump\":%s,\"led\":%s,"
-    "\"water_alarm\":%s,\"pump_fault\":%s}",
+    "{\"water\":%d,\"soil\":%d,\"relay\":%s,\"led\":%s,"
+    "\"water_alarm\":%s,\"relay_fault\":%s}",
     waterLevel,
     soilMoisture,
-    pumpRunning ? "true" : "false",
+    RELAYRunning ? "true" : "false",
     ledEnabled ? "true" : "false",
     waterAlarm ? "true" : "false",
-    pumpFault ? "true" : "false"
+    RELAYFault ? "true" : "false"
   );
   publishMessage(TOPIC_TELEMETRY, payload, true);
 }
@@ -84,6 +84,6 @@ void maintainConnection() {
   mqtt.subscribe(TOPIC_FLOW_CHECK);
   publishMessage(TOPIC_STATUS, "online", true);
   publishMessage(TOPIC_LED_STATE, ledEnabled ? "ON" : "OFF", true);
-  publishMessage(TOPIC_PUMP, pumpRunning ? "ON" : "OFF", true);
+  publishMessage(TOPIC_RELAY, RELAYRunning ? "ON" : "OFF", true);
   publishTelemetry();
 }

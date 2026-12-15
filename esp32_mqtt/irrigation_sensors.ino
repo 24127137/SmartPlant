@@ -20,8 +20,8 @@ void readSensors() {
 
 void checkWaterLevel() {
   if (waterLevel < WATER_MIN) {
-    const bool wasRunning = pumpRunning;
-    setPump(false);
+    const bool wasRunning = RELAYRunning;
+    setRELAY(false);
 
     if (!waterAlarm) {
       waterAlarm = true;
@@ -47,26 +47,26 @@ void automaticWatering() {
     dryAlarm = false;
   }
 
-  if (waterAlarm || pumpFault) {
-    setPump(false);
+  if (waterAlarm || RELAYFault) {
+    setRELAY(false);
     return;
   }
 
-  if (pumpRunning) {
+  if (RELAYRunning) {
     if (soilMoisture >= SOIL_MAX) {
-      setPump(false);
+      setRELAY(false);
       sendEvent("watering_success", "Tuoi nuoc thanh cong");
       return;
     }
 
-    if (millis() - pumpStartedAt >= MAX_PUMP_TIME) {
-      setPump(false);
-      pumpFault = true;
-      sendEvent("pump_timeout", "Tuoi qua thoi gian cho phep");
+    if (millis() - RELAYStartedAt >= MAX_RELAY_TIME) {
+      setRELAY(false);
+      RELAYFault = true;
+      sendEvent("relay_timeout", "Tuoi qua thoi gian cho phep");
       return;
     }
   } else if (soilMoisture < SOIL_MIN) {
-    setPump(true);
+    setRELAY(true);
     sendEvent("watering_started", "Bat dau tuoi tu dong");
   }
 }
