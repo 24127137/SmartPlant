@@ -10,6 +10,6 @@ Arduino IDE tabs in [`esp32_mqtt/`](esp32_mqtt/):
 
 Open [`esp32_mqtt/esp32_mqtt.ino`](esp32_mqtt/esp32_mqtt.ino) in Arduino IDE. Install the ESP32 board package and **PubSubClient** library, then configure the Wi-Fi credentials and broker LAN IP in the main tab.
 
-The firmware uses `irrigation/group3-demo/telemetry`, `/history`, `/event`, `/led/set`, `/led/state`, `/pump/state`, and `/status`. The `#` subscription in the existing Node-RED flow receives these topics. The broker host in the flow is `localhost`; the ESP32 must use the broker computer's LAN IP instead of `localhost`.
+See [MQTT topics](node-red-mqtt/MQTT_TOPICS.md) for the firmware and Node-RED topic names. The broker host in the flow is `localhost`; the ESP32 must use the broker computer's LAN IP instead of `localhost`.
 
 The existing `node-red-mqtt/flows.json` was intentionally not changed. Its MQTT-out node sends the `check` command on topic `topic`, which the firmware handles by publishing telemetry. Other missing or mismatched flow connections are listed in the chat response.

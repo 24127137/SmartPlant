@@ -37,19 +37,15 @@ const unsigned long TELEMETRY_INTERVAL = 2000UL;
 const unsigned long SENSOR_INTERVAL = 200UL;
 const unsigned long RECONNECT_INTERVAL = 5000UL;
 
-#define BASE_TOPIC "irrigation/group3-demo"
+const char *TOPIC_TELEMETRY = "water/level";
+const char *TOPIC_HISTORY = "soil/history";
+const char *TOPIC_EVENT = "event";
+const char *TOPIC_LED_SET = "led/set";
+const char *TOPIC_LED_STATE = "led/state";
+const char *TOPIC_PUMP = "relay/state";
+const char *TOPIC_STATUS = "status";
 
-const char *TOPIC_TELEMETRY = BASE_TOPIC "/telemetry";
-const char *TOPIC_HISTORY = BASE_TOPIC "/history";
-const char *TOPIC_EVENT = BASE_TOPIC "/event";
-const char *TOPIC_LED_SET = BASE_TOPIC "/led/set";
-const char *TOPIC_LED_STATE = BASE_TOPIC "/led/state";
-const char *TOPIC_RELAY = BASE_TOPIC "/RELAY/state";
-const char *TOPIC_STATUS = BASE_TOPIC "/status";
-
-// flows.json has an MQTT-out node with an empty topic. Its upstream button
-// sets msg.topic to "topic" and sends "check".
-const char *TOPIC_FLOW_CHECK = "topic";
+const char *TOPIC_FLOW_CHECK = "water/get";
 
 WiFiClient wifiClient;
 PubSubClient mqtt(wifiClient);
@@ -113,7 +109,6 @@ void setup() {
 
   Serial.println("============================");
   Serial.println("SMART IRRIGATION SYSTEM");
-  Serial.println("MQTT topics: irrigation/group3-demo");
   Serial.println("============================");
 }
 
