@@ -32,8 +32,18 @@
         "env": [
             {
                 "name": "GROUP3_USER_ID",
-                "type": "str",
-                "value": "1f8a4ebd-4614-479b-a320-507f5e01aa26"
+                "value": "1f8a4ebd-4614-479b-a320-507f5e01aa26",
+                "type": "str"
+            },
+            {
+                "name": "PUSHSAFER_SOIL_DRY_URL",
+                "value": "https://www.pushsafer.com/api?k=PNuIUjcRxzSY3ermbwRi&s=8&v=1&m=C%C3%A2y%20%C4%91ang%20thi%E1%BA%BFu%20n%C6%B0%E1%BB%9Bc",
+                "type": "str"
+            },
+            {
+                "name": "PUSHSAFER_WATERING_SUCCESS_URL",
+                "value": "https://www.pushsafer.com/api?k=PNuIUjcRxzSY3ermbwRi&s=8&v=1&m=T%C6%B0%E1%BB%9Bi%20n%C6%B0%E1%BB%9Bc%20th%C3%A0nh%20c%C3%B4ng",
+                "type": "str"
             }
         ]
     },
@@ -941,6 +951,19 @@
         ]
     },
     {
+        "id": "soil-link-page",
+        "type": "link out",
+        "z": "2eb33897dd72e143",
+        "name": "Soil history: page",
+        "mode": "link",
+        "links": [
+            "soil-history-in"
+        ],
+        "x": 890,
+        "y": 660,
+        "wires": []
+    },
+    {
         "id": "cd96efa9edb74876",
         "type": "ui-text",
         "z": "0a1079ad25e838df",
@@ -1507,7 +1530,8 @@
         "tosidebar": true,
         "console": false,
         "tostatus": false,
-        "complete": "false",
+        "complete": "payload",
+        "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
         "x": 880,
@@ -1748,7 +1772,7 @@
         "id": "77c1a7977d933f6e",
         "type": "function",
         "z": "74a61dd6ef64ec95",
-        "name": "Gửi msg cho MQTT đọc mực nước",
+        "name": "Gửi msg bật đèn",
         "func": "\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
@@ -1756,7 +1780,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 320,
+        "x": 370,
         "y": 340,
         "wires": [
             [
@@ -1947,6 +1971,114 @@
                 "soil-link-insert"
             ]
         ]
+    },
+    {
+        "id": "cd30ab8719ef1042",
+        "type": "mqtt in",
+        "z": "74a61dd6ef64ec95",
+        "name": "ESP32 trạng thái đèn",
+        "topic": "led/state",
+        "qos": "2",
+        "datatype": "utf8",
+        "broker": "6d08acfb402d5b2b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 520,
+        "wires": [
+            [
+                "c872cd8691dff0bb"
+            ]
+        ]
+    },
+    {
+        "id": "soil-link-insert",
+        "type": "link out",
+        "z": "74a61dd6ef64ec95",
+        "name": "Soil history: insert",
+        "mode": "link",
+        "links": [
+            "soil-history-in"
+        ],
+        "x": 830,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "f060000000000001",
+        "type": "mqtt in",
+        "z": "74a61dd6ef64ec95",
+        "name": "ESP32: sự kiện tưới",
+        "topic": "event",
+        "qos": "2",
+        "datatype": "json",
+        "broker": "6d08acfb402d5b2b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 660,
+        "wires": [
+            [
+                "f060000000000002"
+            ]
+        ]
+    },
+    {
+        "id": "f060000000000002",
+        "type": "function",
+        "z": "74a61dd6ef64ec95",
+        "name": "Thông báo tưới",
+        "func": "if (msg.retain) return null;\nlet setting;\nswitch (msg.payload?.event) {\n    case \"soil_dry\": setting = \"PUSHSAFER_SOIL_DRY_URL\"; break;\n    case \"watering_success\": setting = \"PUSHSAFER_WATERING_SUCCESS_URL\"; break;\n    default: return null;\n}\nconst url = env.get(setting);\nif (!url) {\n    node.warn(\"Thiếu URL: \" + setting);\n    return null;\n}\nreturn {url};",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 660,
+        "wires": [
+            [
+                "f060000000000003"
+            ]
+        ]
+    },
+    {
+        "id": "f060000000000003",
+        "type": "http request",
+        "z": "74a61dd6ef64ec95",
+        "name": "Pushsafer HTTP",
+        "method": "GET",
+        "ret": "txt",
+        "url": "",
+        "x": 700,
+        "y": 660,
+        "wires": [
+            [
+                "980b26e56d132bd9"
+            ]
+        ]
+    },
+    {
+        "id": "980b26e56d132bd9",
+        "type": "debug",
+        "z": "74a61dd6ef64ec95",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 700,
+        "wires": []
     },
     {
         "id": "9626a1733e3b4d6e",
@@ -2240,115 +2372,68 @@
         ]
     },
     {
-        "id": "cd30ab8719ef1042",
-        "type": "mqtt in",
-        "z": "74a61dd6ef64ec95",
-        "name": "ESP32 trạng thái đèn",
-        "topic": "led/state",
-        "qos": "2",
-        "datatype": "utf8",
-        "broker": "6d08acfb402d5b2b",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 150,
-        "y": 520,
-        "wires": [
-            [
-                "c872cd8691dff0bb"
-            ]
-        ]
-    },
-    {
-        "id": "soil-link-page",
-        "type": "link out",
-        "z": "2eb33897dd72e143",
-        "name": "Soil history: page",
-        "mode": "link",
-        "links": [
-            "soil-history-in"
-        ],
-        "x": 890,
-        "y": 660,
-        "wires": []
-    },
-    {
-        "id": "soil-link-insert",
-        "type": "link out",
-        "z": "74a61dd6ef64ec95",
-        "name": "Soil history: insert",
-        "mode": "link",
-        "links": [
-            "soil-history-in"
-        ],
-        "x": 830,
-        "y": 540,
-        "wires": []
-    },
-    {
         "id": "soil-history-in",
         "type": "link in",
-        "name": "Refresh soil history",
         "z": "5f07db5afb3d0fc5",
+        "name": "Refresh soil history",
+        "links": [
+            "soil-link-page",
+            "soil-link-insert"
+        ],
         "x": 120,
         "y": 500,
         "wires": [
             [
                 "soil-viewers"
             ]
-        ],
-        "links": [
-            "soil-link-page",
-            "soil-link-insert"
         ]
     },
     {
         "id": "soil-viewers",
         "type": "function",
-        "name": "Select history viewer",
         "z": "5f07db5afb3d0fc5",
+        "name": "Select history viewer",
+        "func": "const sessions = global.get('tankSessions') || {};\nif (msg.payload === 'change' && msg.name === 'Statistic') {\n    const owner = sessions[msg._client?.socketId];\n    if (owner) return {params: [owner], _client: msg._client};\n} else if (Array.isArray(msg.payload) && msg.payload[0]?.user_id != null) {\n    const owner = String(msg.payload[0].user_id);\n    for (const [socketId, user] of Object.entries(sessions)) {\n        if (user === owner) node.send({params: [owner], _client: {socketId}});\n    }\n}\nreturn null;",
+        "outputs": 1,
         "x": 310,
         "y": 500,
         "wires": [
             [
                 "soil-read"
             ]
-        ],
-        "outputs": 1,
-        "func": "const sessions = global.get('tankSessions') || {};\nif (msg.payload === 'change' && msg.name === 'Statistic') {\n    const owner = sessions[msg._client?.socketId];\n    if (owner) return {params: [owner], _client: msg._client};\n} else if (Array.isArray(msg.payload) && msg.payload[0]?.user_id != null) {\n    const owner = String(msg.payload[0].user_id);\n    for (const [socketId, user] of Object.entries(sessions)) {\n        if (user === owner) node.send({params: [owner], _client: {socketId}});\n    }\n}\nreturn null;"
+        ]
     },
     {
         "id": "soil-read",
         "type": "postgresql",
-        "name": "Soil history: 24 hours",
         "z": "5f07db5afb3d0fc5",
+        "name": "Soil history: 24 hours",
+        "query": "SELECT created, moist\nFROM public.moisture_log\nWHERE user_id = $1 AND created > now() - interval '24 hours' AND created <= now()\nORDER BY created ASC;",
+        "postgreSQLConfig": "989864e47a43aaf0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
         "x": 550,
         "y": 500,
         "wires": [
             [
                 "soil-points"
             ]
-        ],
-        "postgreSQLConfig": "989864e47a43aaf0",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "query": "SELECT created, moist\nFROM public.moisture_log\nWHERE user_id = $1 AND created > now() - interval '24 hours' AND created <= now()\nORDER BY created ASC;"
+        ]
     },
     {
         "id": "soil-points",
         "type": "function",
-        "name": "Hourly chart points",
         "z": "5f07db5afb3d0fc5",
+        "name": "Hourly chart points",
+        "func": "if (global.get('tankSessions')?.[msg._client?.socketId] !== msg.params[0]) return null;\nconst points = [];\nlet previous;\nfor (const row of msg.payload) {\n    const x = new Date(row.created).getTime();\n    if (x - previous >= 7200000) points.push({x: previous + 3600000, y: null});\n    points.push({x, y: row.moist == null ? null : Number(row.moist)});\n    previous = x;\n}\nmsg.topic = 'Độ ẩm đất';\nmsg.payload = points;\nreturn msg;",
+        "outputs": 1,
         "x": 790,
         "y": 500,
         "wires": [
             [
                 "9626a1733e3b4d6e"
             ]
-        ],
-        "outputs": 1,
-        "func": "if (global.get('tankSessions')?.[msg._client?.socketId] !== msg.params[0]) return null;\nconst points = [];\nlet previous;\nfor (const row of msg.payload) {\n    const x = new Date(row.created).getTime();\n    if (x - previous >= 7200000) points.push({x: previous + 3600000, y: null});\n    points.push({x, y: row.moist == null ? null : Number(row.moist)});\n    previous = x;\n}\nmsg.topic = 'Độ ẩm đất';\nmsg.payload = points;\nreturn msg;"
+        ]
     }
 ]
