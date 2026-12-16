@@ -4,7 +4,7 @@
 // Set these to the Wi-Fi network and the broker host reachable by the ESP32.
 const char *WIFI_SSID = "YOUR_WIFI_SSID";
 const char *WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
-const char *MQTT_SERVER = "192.168.1.100";
+const char *MQTT_SERVER = "192.168.1.100"; // ```hostname -I```
 const uint16_t MQTT_PORT = 1883;
 
 
@@ -21,15 +21,15 @@ const int SOIL_WET_ADC = 900;
 const int WATER_EMPTY_ADC = 200;
 const int WATER_FULL_ADC = 2400;
 
-const int RELAY_ON = LOW;
-const int RELAY_OFF = HIGH;
+const int RELAY_ON = HIGH;
+const int RELAY_OFF = LOW;
 const int LED_ON = HIGH;
 const int LED_OFF = LOW;
 
 const int WATER_MIN = 20;
 const int WATER_RECOVER = 25;
-const int SOIL_MIN = 30;
-const int SOIL_MAX = 60;
+const int SOIL_MIN = 60;
+const int SOIL_MAX = 70;
 
 const unsigned long MAX_RELAY_TIME = 30000UL;
 const unsigned long HISTORY_INTERVAL = 10000UL;
@@ -97,6 +97,7 @@ void setup() {
 
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  lastReconnect = millis();
 
   mqtt.setServer(MQTT_SERVER, MQTT_PORT);
   mqtt.setCallback(mqttCallback);

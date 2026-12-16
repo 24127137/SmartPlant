@@ -52,15 +52,22 @@ void maintainConnection() {
     return;
   }
 
+  // Nếu mất WiFi: chờ 10 giây mới gọi lại để tránh đè lên tiến trình đang kết nối
+  if (WiFi.status() != WL_CONNECTED) {
+    if (millis() - lastReconnect >= 10000UL) {
+      lastReconnect = millis();
+      Serial.println("Reconnecting WiFi...");
+      WiFi.disconnect();
+      WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+    }
+    return;
+  }
+
+  // Khi đã có WiFi (WL_CONNECTED), thử kết nối MQTT mỗi 5 giây
   if (millis() - lastReconnect < RECONNECT_INTERVAL) {
     return;
   }
   lastReconnect = millis();
-
-  if (WiFi.status() != WL_CONNECTED) {
-    WiFi.reconnect();
-    return;
-  }
 
   char clientId[40];
   snprintf(clientId, sizeof(clientId), "irrigation-%llX",

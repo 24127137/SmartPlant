@@ -1,6 +1,13 @@
 # ESP32 irrigation project
 
 Arduino IDE tabs in [`esp32_mqtt/`](esp32_mqtt/):
+Get mqtt_server: 
+run:
+
+```bash
+hostname -I
+```
+paste the first ip to MQTT_SERVER
 
 - `esp32_mqtt.ino`: shared configuration, state, `setup()` and `loop()`.
 - `irrigation_sensors.ino`: sensor sampling, water-level protection and automatic watering.
