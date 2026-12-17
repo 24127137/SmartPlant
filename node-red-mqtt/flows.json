@@ -391,7 +391,7 @@
     {
         "id": "82b70d9a8fccebe7",
         "type": "ui-group",
-        "name": "Check tank",
+        "name": "Pump",
         "page": "3dfedfa563e68140",
         "width": 6,
         "height": 1,
@@ -407,7 +407,7 @@
     {
         "id": "31f0d415cc55b2a0",
         "type": "ui-group",
-        "name": "Water plant",
+        "name": "Led",
         "page": "3dfedfa563e68140",
         "width": 6,
         "height": 1,
@@ -1720,66 +1720,6 @@
         "wires": []
     },
     {
-        "id": "3587b6c93edf6303",
-        "type": "ui-gauge",
-        "z": "74a61dd6ef64ec95",
-        "name": "Tank level",
-        "group": "82b70d9a8fccebe7",
-        "order": 1,
-        "value": "payload",
-        "valueType": "msg",
-        "width": "6",
-        "height": "6",
-        "gtype": "gauge-tank",
-        "gstyle": "needle",
-        "title": "gauge",
-        "alwaysShowTitle": false,
-        "floatingTitlePosition": "top-left",
-        "units": "units",
-        "icon": "",
-        "prefix": "",
-        "suffix": "",
-        "segments": [
-            {
-                "from": "0",
-                "color": "#a8f5ff",
-                "text": "%",
-                "textType": "env"
-            },
-            {
-                "from": "15",
-                "color": "#55dbec",
-                "text": "%",
-                "textType": "env"
-            },
-            {
-                "from": "35",
-                "color": "#53b4fd",
-                "text": "%",
-                "textType": "env"
-            },
-            {
-                "from": "50",
-                "color": "#2397d1",
-                "text": "%",
-                "textType": "env"
-            }
-        ],
-        "min": 0,
-        "max": "100",
-        "sizeThickness": 16,
-        "sizeGap": 4,
-        "sizeKeyThickness": 8,
-        "styleRounded": true,
-        "styleGlow": false,
-        "className": "",
-        "x": 800,
-        "y": 260,
-        "wires": [
-            []
-        ]
-    },
-    {
         "id": "c703ea398f778157",
         "type": "mqtt in",
         "z": "74a61dd6ef64ec95",
@@ -1806,7 +1746,7 @@
         "type": "function",
         "z": "74a61dd6ef64ec95",
         "name": "Validate tank level",
-        "func": "if (msg.topic !== 'plant/telemetry') return null;\nconst level = msg.payload?.water;\nif (!Number.isInteger(level) || level < 0 || level > 100) return null;\nconst userId = env.get('GROUP3_USER_ID');\nif (!userId) {\n    node.warn('Chưa cấu hình chủ thiết bị; không ghi mức nước.');\n    return null;\n}\nmsg.params = [userId, level];\nreturn msg;",
+        "func": "if (msg.topic !== 'plant/telemetry') return null;\nconst level = msg.payload?.water;\nif (!Number.isInteger(level) || level < 0 || level > 100) return null;\nconst userId = global.get('currentUserId');\nif (!userId) {\n    node.warn('Chưa cấu hình chủ thiết bị; không ghi mức nước.');\n    return null;\n}\nmsg.params = [userId, level];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1892,7 +1832,6 @@
         "y": 200,
         "wires": [
             [
-                "3587b6c93edf6303",
                 "b2c41e32ddb94a42",
                 "tank-live-stat-out"
             ]
@@ -1924,7 +1863,7 @@
         "type": "function",
         "z": "74a61dd6ef64ec95",
         "name": "Cache latest soil sample",
-        "func": "const moist = msg.payload?.soil;\nconst owner = env.get('GROUP3_USER_ID');\nif (msg.retain || !owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nflow.set('latestSoil', {owner, moist, received: Date.now()});\nreturn null;",
+        "func": "const moist = msg.payload?.soil;\nconst owner = global.get('currentUserId');\nif (msg.retain || !owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nflow.set('latestSoil', {owner, moist, received: Date.now()});\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1971,7 +1910,7 @@
         "type": "function",
         "z": "74a61dd6ef64ec95",
         "name": "Prepare 10-second soil reading",
-        "func": "const sample = flow.get('latestSoil');\nconst now = Date.now();\nconst interval = Math.floor(now / 10000) * 10000;\nif (!sample || sample.owner !== env.get('GROUP3_USER_ID') || sample.received < now - 20000) return null;\nmsg.params = [sample.owner, sample.moist, new Date(interval).toISOString()];\nreturn msg;",
+        "func": "const sample = flow.get('latestSoil');\nconst now = Date.now();\nconst interval = Math.floor(now / 10000) * 10000;\nif (!sample || sample.owner !== global.get('currentUserId') || sample.received < now - 20000) return null;\nmsg.params = [sample.owner, sample.moist, new Date(interval).toISOString()];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2055,7 +1994,8 @@
         "y": 660,
         "wires": [
             [
-                "f060000000000002"
+                "f060000000000002",
+                "pump-status-label"
             ]
         ]
     },
@@ -2083,10 +2023,19 @@
         "id": "f060000000000003",
         "type": "http request",
         "z": "74a61dd6ef64ec95",
+        "d": true,
         "name": "Pushsafer HTTP",
         "method": "GET",
         "ret": "txt",
+        "paytoqs": "ignore",
         "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
         "x": 700,
         "y": 660,
         "wires": [
@@ -2117,7 +2066,7 @@
         "type": "function",
         "z": "74a61dd6ef64ec95",
         "name": "Live soil from plant/telemetry",
-        "func": "if (msg.topic !== 'plant/telemetry') return null;\nconst moist = msg.payload?.soil;\nconst owner = env.get('GROUP3_USER_ID');\nif (!owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, userId] of Object.entries(sessions)) {\n    if (userId === String(owner)) {\n        node.send({payload: moist, _client: {socketId}});\n    }\n}\nreturn null;",
+        "func": "if (msg.topic !== 'plant/telemetry') return null;\nconst moist = msg.payload?.soil;\nconst owner = global.get('currentUserId');\nif (!owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, userId] of Object.entries(sessions)) {\n    if (userId === String(owner)) {\n        node.send({payload: moist, _client: {socketId}});\n    }\n}\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2143,6 +2092,50 @@
         ],
         "x": 675,
         "y": 60,
+        "wires": []
+    },
+    {
+        "id": "pump-status-label",
+        "type": "function",
+        "z": "74a61dd6ef64ec95",
+        "name": "Format pump status",
+        "func": "if (msg.retain) return null;\nconst statusByEvent = {\n    watering_started: 'Máy bơm đang tưới',\n    watering_resumed: 'Máy bơm đang tưới',\n    watering_paused: 'Máy bơm nghỉ 5 giây',\n    watering_success: 'Đã tưới xong',\n    watering_aborted: 'Máy bơm đã dừng do thiếu nước',\n    relay_timeout: 'Máy bơm đã dừng do quá thời gian',\n    water_low: 'Không thể tưới: bình nước thấp',\n    water_refilled: 'Bình nước đã được bổ sung'\n};\nconst status = statusByEvent[msg.payload?.event];\nif (!status) return null;\nmsg.payload = status;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 780,
+        "wires": [
+            [
+                "pump-status-text"
+            ]
+        ]
+    },
+    {
+        "id": "pump-status-text",
+        "type": "ui-text",
+        "z": "74a61dd6ef64ec95",
+        "group": "82b70d9a8fccebe7",
+        "order": 1,
+        "width": "6",
+        "height": "2",
+        "name": "Pump status",
+        "label": "Trạng thái bơm",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "Chưa có sự kiện bơm",
+        "valueType": "str",
+        "x": 670,
+        "y": 780,
         "wires": []
     },
     {
