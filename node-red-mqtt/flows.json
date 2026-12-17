@@ -1613,8 +1613,8 @@
         "links": [
             "tank-live-stat-in"
         ],
-        "x": 750,
-        "y": 200,
+        "x": 745,
+        "y": 220,
         "wires": []
     },
     {
@@ -1716,7 +1716,7 @@
         "value": "payload",
         "valueType": "msg",
         "x": 410,
-        "y": 520,
+        "y": 560,
         "wires": []
     },
     {
@@ -1773,8 +1773,8 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 560,
-        "y": 140,
+        "x": 800,
+        "y": 260,
         "wires": [
             []
         ]
@@ -1798,26 +1798,6 @@
             [
                 "aadad26508d26f8c",
                 "soil-telemetry-live"
-            ]
-        ]
-    },
-    {
-        "id": "soil-telemetry-live",
-        "type": "function",
-        "z": "74a61dd6ef64ec95",
-        "name": "Live soil from plant/telemetry",
-        "func": "if (msg.topic !== 'plant/telemetry') return null;\nconst moist = msg.payload?.soil;\nconst owner = env.get('GROUP3_USER_ID');\nif (!owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, userId] of Object.entries(sessions)) {\n    if (userId === String(owner)) {\n        node.send({payload: moist, _client: {socketId}});\n    }\n}\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 410,
-        "y": 60,
-        "wires": [
-            [
-                "soil-live-stat-out"
             ]
         ]
     },
@@ -1890,9 +1870,11 @@
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 570,
-        "y": 80,
-        "wires": [[]]
+        "x": 530,
+        "y": 100,
+        "wires": [
+            []
+        ]
     },
     {
         "id": "272e11b5e86069dd",
@@ -1906,8 +1888,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 560,
-        "y": 160,
+        "x": 550,
+        "y": 200,
         "wires": [
             [
                 "3587b6c93edf6303",
@@ -1954,19 +1936,6 @@
         "wires": [
             []
         ]
-    },
-    {
-        "id": "soil-live-stat-out",
-        "type": "link out",
-        "z": "74a61dd6ef64ec95",
-        "name": "Soil from plant/telemetry → Statistic",
-        "mode": "link",
-        "links": [
-            "soil-live-stat-in"
-        ],
-        "x": 680,
-        "y": 440,
-        "wires": []
     },
     {
         "id": "ff9313feb10d4a87",
@@ -2049,7 +2018,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 150,
-        "y": 520,
+        "y": 560,
         "wires": [
             [
                 "c872cd8691dff0bb"
@@ -2065,8 +2034,8 @@
         "links": [
             "soil-history-in"
         ],
-        "x": 830,
-        "y": 540,
+        "x": 845,
+        "y": 500,
         "wires": []
     },
     {
@@ -2144,6 +2113,39 @@
         "wires": []
     },
     {
+        "id": "soil-telemetry-live",
+        "type": "function",
+        "z": "74a61dd6ef64ec95",
+        "name": "Live soil from plant/telemetry",
+        "func": "if (msg.topic !== 'plant/telemetry') return null;\nconst moist = msg.payload?.soil;\nconst owner = env.get('GROUP3_USER_ID');\nif (!owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, userId] of Object.entries(sessions)) {\n    if (userId === String(owner)) {\n        node.send({payload: moist, _client: {socketId}});\n    }\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 60,
+        "wires": [
+            [
+                "soil-live-stat-out"
+            ]
+        ]
+    },
+    {
+        "id": "soil-live-stat-out",
+        "type": "link out",
+        "z": "74a61dd6ef64ec95",
+        "name": "Soil from plant/telemetry → Statistic",
+        "mode": "link",
+        "links": [
+            "soil-live-stat-in"
+        ],
+        "x": 675,
+        "y": 60,
+        "wires": []
+    },
+    {
         "id": "9626a1733e3b4d6e",
         "type": "ui-chart",
         "z": "5f07db5afb3d0fc5",
@@ -2199,8 +2201,8 @@
         "height": "6",
         "className": "",
         "interpolation": "linear",
-        "x": 1010,
-        "y": 500,
+        "x": 970,
+        "y": 280,
         "wires": [
             []
         ]
@@ -2325,26 +2327,10 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 900,
-        "y": 240,
+        "x": 300,
+        "y": 160,
         "wires": [
             []
-        ]
-    },
-    {
-        "id": "soil-live-stat-in",
-        "type": "link in",
-        "z": "5f07db5afb3d0fc5",
-        "name": "Soil from plant/telemetry",
-        "links": [
-            "soil-live-stat-out"
-        ],
-        "x": 120,
-        "y": 60,
-        "wires": [
-            [
-                "4ecff073241f2e86"
-            ]
         ]
     },
     {
@@ -2355,8 +2341,8 @@
         "links": [
             "tank-live-stat-out"
         ],
-        "x": 690,
-        "y": 180,
+        "x": 130,
+        "y": 160,
         "wires": [
             [
                 "03863f5ba43ff86c"
@@ -2372,8 +2358,8 @@
             "soil-link-page",
             "soil-link-insert"
         ],
-        "x": 120,
-        "y": 500,
+        "x": 130,
+        "y": 280,
         "wires": [
             [
                 "soil-viewers"
@@ -2387,8 +2373,8 @@
         "name": "Select history viewer",
         "func": "const sessions = global.get('tankSessions') || {};\nif (msg.payload === 'change' && msg.name === 'Statistic') {\n    const owner = sessions[msg._client?.socketId];\n    if (owner) return {params: [owner], _client: msg._client};\n} else if (Array.isArray(msg.payload) && msg.payload[0]?.user_id != null) {\n    const owner = String(msg.payload[0].user_id);\n    for (const [socketId, user] of Object.entries(sessions)) {\n        if (user === owner) node.send({params: [owner], _client: {socketId}});\n    }\n}\nreturn null;",
         "outputs": 1,
-        "x": 310,
-        "y": 500,
+        "x": 320,
+        "y": 280,
         "wires": [
             [
                 "soil-read"
@@ -2405,8 +2391,8 @@
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 550,
-        "y": 500,
+        "x": 560,
+        "y": 280,
         "wires": [
             [
                 "soil-points"
@@ -2420,11 +2406,27 @@
         "name": "10-second chart points",
         "func": "if (global.get('tankSessions')?.[msg._client?.socketId] !== msg.params[0]) return null;\nconst points = [];\nlet previous;\nfor (const row of msg.payload) {\n    const x = new Date(row.created).getTime();\n    const y = row.moist == null ? null : Number(row.moist);\n    if (!Number.isFinite(x) || (y !== null && (!Number.isFinite(y) || y < 0 || y > 100))) continue;\n    if (previous !== undefined && x - previous >= 20000) points.push({x: previous + 10000, y: null});\n    points.push({x, y});\n    previous = x;\n}\nmsg.topic = 'Độ ẩm đất';\nmsg.payload = points;\nreturn msg;",
         "outputs": 1,
-        "x": 790,
-        "y": 500,
+        "x": 800,
+        "y": 280,
         "wires": [
             [
                 "9626a1733e3b4d6e"
+            ]
+        ]
+    },
+    {
+        "id": "soil-live-stat-in",
+        "type": "link in",
+        "z": "5f07db5afb3d0fc5",
+        "name": "Soil from plant/telemetry",
+        "links": [
+            "soil-live-stat-out"
+        ],
+        "x": 120,
+        "y": 60,
+        "wires": [
+            [
+                "4ecff073241f2e86"
             ]
         ]
     }
