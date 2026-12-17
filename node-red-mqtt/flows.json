@@ -1605,6 +1605,19 @@
         "wires": []
     },
     {
+        "id": "tank-live-stat-out",
+        "type": "link out",
+        "z": "74a61dd6ef64ec95",
+        "name": "Live tank level → Statistic",
+        "mode": "link",
+        "links": [
+            "tank-live-stat-in"
+        ],
+        "x": 750,
+        "y": 200,
+        "wires": []
+    },
+    {
         "id": "4bf687968d3add9c",
         "type": "ui-button",
         "z": "74a61dd6ef64ec95",
@@ -1783,7 +1796,28 @@
         "y": 60,
         "wires": [
             [
-                "aadad26508d26f8c"
+                "aadad26508d26f8c",
+                "soil-telemetry-live"
+            ]
+        ]
+    },
+    {
+        "id": "soil-telemetry-live",
+        "type": "function",
+        "z": "74a61dd6ef64ec95",
+        "name": "Live soil from water/level",
+        "func": "if (msg.topic !== 'water/level') return null;\nconst moist = msg.payload?.soil;\nconst owner = env.get('GROUP3_USER_ID');\nif (!owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, userId] of Object.entries(sessions)) {\n    if (userId === String(owner)) {\n        node.send({payload: moist, _client: {socketId}});\n    }\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 60,
+        "wires": [
+            [
+                "soil-live-stat-out"
             ]
         ]
     },
@@ -1803,6 +1837,7 @@
         "y": 140,
         "wires": [
             [
+                "272e11b5e86069dd",
                 "b25e5ff2b5efb807"
             ]
         ]
@@ -1850,25 +1885,21 @@
         "type": "postgresql",
         "z": "74a61dd6ef64ec95",
         "name": "Tank reading",
-        "query": "INSERT INTO public.tank_log (user_id, water_lv, created) VALUES ($1, $2, now()) RETURNING water_lv::integer AS tank, user_id;",
+        "query": "INSERT INTO public.tank_log (user_id, water_lv, created) VALUES ($1, $2, now());",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
         "x": 570,
         "y": 80,
-        "wires": [
-            [
-                "272e11b5e86069dd"
-            ]
-        ]
+        "wires": [[]]
     },
     {
         "id": "272e11b5e86069dd",
         "type": "function",
         "z": "74a61dd6ef64ec95",
-        "name": "Tank → dashboard",
-        "func": "const row = msg.payload[0];\nif (!Number.isInteger(row?.tank)) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, owner] of Object.entries(sessions)) {\n    if (owner === String(row.user_id)) {\n        node.send({payload: row.tank, _client: {socketId}});\n    }\n}\nreturn null;",
+        "name": "Live tank → dashboard",
+        "func": "const level = msg.payload?.water;\nconst ownerId = msg.params?.[0];\nif (!Number.isInteger(level) || !ownerId) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, owner] of Object.entries(sessions)) {\n    if (owner === String(ownerId)) {\n        node.send({payload: level, _client: {socketId}});\n    }\n}\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1880,7 +1911,8 @@
         "wires": [
             [
                 "3587b6c93edf6303",
-                "b2c41e32ddb94a42"
+                "b2c41e32ddb94a42",
+                "tank-live-stat-out"
             ]
         ]
     },
@@ -1922,6 +1954,19 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "soil-live-stat-out",
+        "type": "link out",
+        "z": "74a61dd6ef64ec95",
+        "name": "Soil from water/level → Statistic",
+        "mode": "link",
+        "links": [
+            "soil-live-stat-in"
+        ],
+        "x": 680,
+        "y": 440,
+        "wires": []
     },
     {
         "id": "ff9313feb10d4a87",
@@ -2050,7 +2095,7 @@
         "type": "function",
         "z": "74a61dd6ef64ec95",
         "name": "Thông báo tưới",
-        "func": "if (msg.retain) return null;\nlet setting;\nswitch (msg.payload?.event) {\n    case \"soil_dry\": setting = \"PUSHSAFER_SOIL_DRY_URL\"; break;\n    case \"watering_success\": setting = \"PUSHSAFER_WATERING_SUCCESS_URL\"; break;\n    default: return null;\n}\nconst url = env.get(setting);\nif (!url) {\n    node.warn(\"Thiếu URL: \" + setting);\n    return null;\n}\nreturn {url};",
+        "func": "if (msg.retain) return null;\nconst event = msg.payload?.event;\nif (typeof event !== 'string' || !event) return null;\nif (flow.get('lastPushEvent') === event) return null;\n\nlet setting;\nswitch (event) {\n    case 'soil_dry': setting = 'PUSHSAFER_SOIL_DRY_URL'; break;\n    case 'watering_success': setting = 'PUSHSAFER_WATERING_SUCCESS_URL'; break;\n    default:\n        flow.set('lastPushEvent', event);\n        return null;\n}\nconst url = env.get(setting);\nif (!url) {\n    node.warn('Thiếu URL: ' + setting);\n    return null;\n}\nflow.set('lastPushEvent', event);\nreturn {url};",
         "outputs": 1,
         "timeout": "",
         "noerr": 0,
@@ -2287,101 +2332,30 @@
         ]
     },
     {
-        "id": "f828d11e610c156c",
-        "type": "function",
+        "id": "soil-live-stat-in",
+        "type": "link in",
         "z": "5f07db5afb3d0fc5",
-        "name": "TIMF USER",
-        "func": "const sessions = global.get('tankSessions') || {};\nfor (const owner of new Set(Object.values(sessions))) {\n    node.send({params: [owner]});\n}\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 490,
-        "y": 240,
-        "wires": [
-            [
-                "c49739cdbc2ac3c8"
-            ]
-        ]
-    },
-    {
-        "id": "c49739cdbc2ac3c8",
-        "type": "postgresql",
-        "z": "5f07db5afb3d0fc5",
-        "name": "",
-        "query": "SELECT water_lv::integer AS tank, user_id FROM public.tank_log WHERE user_id = $1 ORDER BY created DESC LIMIT 1;",
-        "postgreSQLConfig": "989864e47a43aaf0",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 710,
-        "y": 240,
-        "wires": [
-            [
-                "9a4a1bc6990160ec"
-            ]
-        ]
-    },
-    {
-        "id": "b2d3719520b2a1b8",
-        "type": "debug",
-        "z": "5f07db5afb3d0fc5",
-        "name": "debug 7",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 680,
-        "y": 180,
-        "wires": []
-    },
-    {
-        "id": "c4d70223a5146f0d",
-        "type": "inject",
-        "z": "5f07db5afb3d0fc5",
-        "name": "Lấy data từ postgres",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
+        "name": "Soil from water/level",
+        "links": [
+            "soil-live-stat-out"
         ],
-        "repeat": "30",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "2",
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 220,
-        "y": 240,
+        "x": 120,
+        "y": 60,
         "wires": [
             [
-                "f828d11e610c156c"
+                "4ecff073241f2e86"
             ]
         ]
     },
     {
-        "id": "9a4a1bc6990160ec",
-        "type": "function",
+        "id": "tank-live-stat-in",
+        "type": "link in",
         "z": "5f07db5afb3d0fc5",
-        "name": "Tank → Statistic",
-        "func": "const row = msg.payload[0];\nif (!Number.isInteger(row?.tank)) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, owner] of Object.entries(sessions)) {\n    if (owner === String(row.user_id)) {\n        node.send({payload: row.tank, _client: {socketId}});\n    }\n}\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 870,
+        "name": "Live tank level from ESP32",
+        "links": [
+            "tank-live-stat-out"
+        ],
+        "x": 690,
         "y": 180,
         "wires": [
             [
