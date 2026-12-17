@@ -6,10 +6,6 @@ void handleSerial() {
       setLED(true);
     } else if (command == '0') {
       setLED(false);
-    } else if ((command == 'R' || command == 'r') &&
-               !waterAlarm && !RELAYRunning) {
-      RELAYFault = false;
-      Serial.println("Relay fault cleared");
     }
   }
 }

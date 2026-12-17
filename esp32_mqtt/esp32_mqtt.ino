@@ -71,6 +71,7 @@ void setLED(bool enabled);
 void sendEvent(const char *event, const char *message);
 void setRELAY(bool enabled);
 void checkWaterLevel();
+void enforceRelayTimeout();
 void automaticWatering();
 void publishTelemetry();
 void publishHistory();
@@ -115,6 +116,7 @@ void setup() {
 
 void loop() {
   const unsigned long now = millis();
+  enforceRelayTimeout();
 
   if (now - lastSensor >= SENSOR_INTERVAL) {
     lastSensor = now;

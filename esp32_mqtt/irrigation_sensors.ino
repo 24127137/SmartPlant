@@ -37,7 +37,21 @@ void checkWaterLevel() {
   }
 }
 
+void enforceRelayTimeout() {
+  if (RELAYRunning && millis() - RELAYStartedAt >= MAX_RELAY_TIME) {
+    setRELAY(false);
+    RELAYFault = true;
+    sendEvent("relay_timeout", "Bom tu dong ngat sau 30 giay");
+  }
+}
+
 void automaticWatering() {
+  // Sau khi chạm giới hạn 30 giây, chỉ cho phép một lượt tưới mới
+  // khi đất đã đạt ngưỡng ẩm trở lại; không bật/tắt bơm liên tục.
+  if (RELAYFault && soilMoisture >= SOIL_MAX) {
+    RELAYFault = false;
+  }
+
   if (soilMoisture < SOIL_MIN && !dryAlarm) {
     dryAlarm = true;
     sendEvent("soil_dry", "Cay dang thieu nuoc");
@@ -59,12 +73,6 @@ void automaticWatering() {
       return;
     }
 
-    if (millis() - RELAYStartedAt >= MAX_RELAY_TIME) {
-      setRELAY(false);
-      RELAYFault = true;
-      sendEvent("relay_timeout", "Tuoi qua thoi gian cho phep");
-      return;
-    }
   } else if (soilMoisture < SOIL_MIN) {
     setRELAY(true);
     sendEvent("watering_started", "Bat dau tuoi tu dong");
