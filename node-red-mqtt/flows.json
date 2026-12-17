@@ -1884,7 +1884,7 @@
         "id": "b25e5ff2b5efb807",
         "type": "postgresql",
         "z": "74a61dd6ef64ec95",
-        "name": "Tank reading",
+        "name": "Tank logging",
         "query": "INSERT INTO public.tank_log (user_id, water_lv, created) VALUES ($1, $2, now());",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
