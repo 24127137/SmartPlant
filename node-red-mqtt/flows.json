@@ -31,11 +31,6 @@
         "info": "",
         "env": [
             {
-                "name": "GROUP3_USER_ID",
-                "value": "1f8a4ebd-4614-479b-a320-507f5e01aa26",
-                "type": "str"
-            },
-            {
                 "name": "PUSHSAFER_SOIL_DRY_URL",
                 "value": "https://www.pushsafer.com/api?k=PNuIUjcRxzSY3ermbwRi&s=8&v=1&m=C%C3%A2y%20%C4%91ang%20thi%E1%BA%BFu%20n%C6%B0%E1%BB%9Bc",
                 "type": "str"
