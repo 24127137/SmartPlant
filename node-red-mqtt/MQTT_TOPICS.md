@@ -1,18 +1,12 @@
-# Đối chiếu topic MQTT
+# MQTT topics: ESP32 ↔ Node-RED
+Broker Node-RED dùng `localhost`; ESP32 cần địa chỉ LAN của máy chạy broker.
 
-Topic cũ có tiền tố `irrigation/group3-demo/`. Cột bên phải là tên mới đầy đủ. Không thêm topic, không đổi payload.
+| Topic | Bên gửi → bên nhận | Payload | Chu kỳ / retain |
+|---|---|---|---|
+| `plant/telemetry` | ESP32 → Node-RED | JSON `{"water":0..100,"soil":0..100,"relay":bool,"led":bool,"water_alarm":bool,"relay_fault":bool}` | Khoảng 2 giây, retained; Node-RED dùng `water` cho gauge/tank_log, `soil` cho đồng hồ Moist level. |
+| `soil/history` | ESP32 → Node-RED | JSON chỉ có `{"soil":0..100}` | Khoảng 10 giây, không retained; Node-RED cache mẫu và ghi `moisture_log` mỗi 10 giây. |
+| `event` | ESP32 → Node-RED | JSON gồm `event`, `message`, `water`, `soil` | Khi có sự kiện; không retained. Flow xử lý `soil_dry` và `watering_success` để gọi Pushsafer. |
+| `led/set` | Node-RED → ESP32 | Chuỗi `ON`/`OFF` | Lệnh từ dashboard; retained. ESP32 sẽ nhận lại lệnh cuối khi kết nối lại. |
+| `led/state` | ESP32 → Node-RED | Chuỗi `ON`/`OFF` | Khi trạng thái đổi và khi kết nối MQTT; retained. |
 
-| Đuôi cũ | Topic mới |
-|---|---|
-| `telemetry` | `water/level` |
-| `history` | `soil/history` |
-| `event` | `event` |
-| `led/set` | `led/set` |
-| `led/state` | `led/state` |
-| `pump/state` | `relay/state` |
-| `status` | `status` |
-| `telemetry/get` | `water/get` |
 
-Node-RED đọc trường `water` từ JSON trên `water/level`. Gửi `CHECK` qua `water/get` để ESP32 gửi lại JSON này. Trạng thái bơm `ON`/`OFF` nằm trên `relay/state`. Flow không còn đăng ký topic cũ `plant/+/tank`.
-
-Trong bản demo, Node-RED lưu `soil/history` vào `moisture_log` mỗi 10 giây và biểu đồ đọc 10 phút gần nhất. `led/set` gửi `ON`/`OFF` với retain; khi ESP32 kết nối lại, broker có thể phát lại lệnh LED cuối cùng. Trạng thái `water/level`, `led/state`, `relay/state`, `status` được firmware publish với retain; `soil/history` và `event` không retain để tránh xử lý lại sự kiện cũ.

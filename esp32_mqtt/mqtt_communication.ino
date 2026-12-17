@@ -22,7 +22,7 @@ void publishTelemetry() {
 
 void publishHistory() {
   char payload[128];
-  snprintf(payload, sizeof(payload), "{\"soil\":%d,\"water\":%d}", soilMoisture, waterLevel);
+  snprintf(payload, sizeof(payload), "{\"soil\":%d}", soilMoisture);
   publishMessage(TOPIC_HISTORY, payload);
 }
 
@@ -41,8 +41,6 @@ void mqttCallback(char *topic, byte *payload, unsigned int length) {
     } else if (message == "OFF" || message == "0") {
       setLED(false);
     }
-  } else if (strcmp(topic, TOPIC_FLOW_CHECK) == 0 && message == "CHECK") {
-    publishTelemetry();
   }
 }
 
@@ -73,13 +71,7 @@ void maintainConnection() {
   snprintf(clientId, sizeof(clientId), "irrigation-%llX",
            static_cast<unsigned long long>(ESP.getEfuseMac()));
 
-  const bool connected = mqtt.connect(
-    clientId,
-    TOPIC_STATUS,
-    0,
-    true,
-    "offline"
-  );
+  const bool connected = mqtt.connect(clientId);
 
   if (!connected) {
     Serial.printf("MQTT connection failed, state=%d\n", mqtt.state());
@@ -88,9 +80,6 @@ void maintainConnection() {
 
   Serial.println("MQTT connected");
   mqtt.subscribe(TOPIC_LED_SET);
-  mqtt.subscribe(TOPIC_FLOW_CHECK);
-  publishMessage(TOPIC_STATUS, "online", true);
   publishMessage(TOPIC_LED_STATE, ledEnabled ? "ON" : "OFF", true);
-  publishMessage(TOPIC_RELAY, RELAYRunning ? "ON" : "OFF", true);
   publishTelemetry();
 }

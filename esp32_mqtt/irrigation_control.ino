@@ -23,7 +23,6 @@ void setRELAY(bool enabled) {
     RELAYStartedAt = millis();
   }
 
-  publishMessage(TOPIC_RELAY, enabled ? "ON" : "OFF", true);
 }
 
 //TODO:  Chỉ gửi thông báo **1 lần duy nhất** khi trạng thái chuyển từ bình thường sang thiếu nước, và chỉ reset cờ khi đất đã ẩm trở lại.

@@ -1784,7 +1784,7 @@
         "type": "mqtt in",
         "z": "74a61dd6ef64ec95",
         "name": "ESP32 telemetry",
-        "topic": "water/level",
+        "topic": "plant/telemetry",
         "qos": "2",
         "datatype": "json",
         "broker": "6d08acfb402d5b2b",
@@ -1805,8 +1805,8 @@
         "id": "soil-telemetry-live",
         "type": "function",
         "z": "74a61dd6ef64ec95",
-        "name": "Live soil from water/level",
-        "func": "if (msg.topic !== 'water/level') return null;\nconst moist = msg.payload?.soil;\nconst owner = env.get('GROUP3_USER_ID');\nif (!owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, userId] of Object.entries(sessions)) {\n    if (userId === String(owner)) {\n        node.send({payload: moist, _client: {socketId}});\n    }\n}\nreturn null;",
+        "name": "Live soil from plant/telemetry",
+        "func": "if (msg.topic !== 'plant/telemetry') return null;\nconst moist = msg.payload?.soil;\nconst owner = env.get('GROUP3_USER_ID');\nif (!owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, userId] of Object.entries(sessions)) {\n    if (userId === String(owner)) {\n        node.send({payload: moist, _client: {socketId}});\n    }\n}\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1826,7 +1826,7 @@
         "type": "function",
         "z": "74a61dd6ef64ec95",
         "name": "Validate tank level",
-        "func": "if (msg.topic !== 'water/level') return null;\nconst level = msg.payload?.water;\nif (!Number.isInteger(level) || level < 0 || level > 100) return null;\nconst userId = env.get('GROUP3_USER_ID');\nif (!userId) {\n    node.warn('Chưa cấu hình chủ thiết bị; không ghi mức nước.');\n    return null;\n}\nmsg.params = [userId, level];\nreturn msg;",
+        "func": "if (msg.topic !== 'plant/telemetry') return null;\nconst level = msg.payload?.water;\nif (!Number.isInteger(level) || level < 0 || level > 100) return null;\nconst userId = env.get('GROUP3_USER_ID');\nif (!userId) {\n    node.warn('Chưa cấu hình chủ thiết bị; không ghi mức nước.');\n    return null;\n}\nmsg.params = [userId, level];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1959,7 +1959,7 @@
         "id": "soil-live-stat-out",
         "type": "link out",
         "z": "74a61dd6ef64ec95",
-        "name": "Soil from water/level → Statistic",
+        "name": "Soil from plant/telemetry → Statistic",
         "mode": "link",
         "links": [
             "soil-live-stat-in"
@@ -2335,7 +2335,7 @@
         "id": "soil-live-stat-in",
         "type": "link in",
         "z": "5f07db5afb3d0fc5",
-        "name": "Soil from water/level",
+        "name": "Soil from plant/telemetry",
         "links": [
             "soil-live-stat-out"
         ],

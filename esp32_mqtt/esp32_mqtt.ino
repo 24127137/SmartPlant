@@ -37,15 +37,11 @@ const unsigned long TELEMETRY_INTERVAL = 2000UL;
 const unsigned long SENSOR_INTERVAL = 200UL;
 const unsigned long RECONNECT_INTERVAL = 5000UL;
 
-const char *TOPIC_TELEMETRY = "water/level";
+const char *TOPIC_TELEMETRY = "plant/telemetry";
 const char *TOPIC_HISTORY = "soil/history";
 const char *TOPIC_EVENT = "event";
 const char *TOPIC_LED_SET = "led/set";
 const char *TOPIC_LED_STATE = "led/state";
-const char *TOPIC_RELAY = "relay/state";
-const char *TOPIC_STATUS = "status";
-
-const char *TOPIC_FLOW_CHECK = "water/get";
 
 WiFiClient wifiClient;
 PubSubClient mqtt(wifiClient);
