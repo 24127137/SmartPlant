@@ -1644,11 +1644,50 @@
         ]
     },
     {
+        "id": "led-off-demo-button",
+        "type": "ui-button",
+        "z": "74a61dd6ef64ec95",
+        "group": "31f0d415cc55b2a0",
+        "name": "",
+        "label": "Turn off light",
+        "order": 2,
+        "width": "6",
+        "height": "2",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "77c1a7977d933f6e"
+            ]
+        ]
+    },
+    {
         "id": "c872cd8691dff0bb",
         "type": "ui-text",
         "z": "74a61dd6ef64ec95",
         "group": "31f0d415cc55b2a0",
-        "order": 2,
+        "order": 3,
         "width": "6",
         "height": "6",
         "name": "",
@@ -1753,7 +1792,7 @@
         "type": "function",
         "z": "74a61dd6ef64ec95",
         "name": "Validate tank level",
-        "func": "let level;\nif (msg.topic === 'water/level') {\n    level = msg.payload?.water;\n} else {\n    if (!/^plant\\/[^/]+\\/tank$/.test(msg.topic) || !/^\\d{1,3}$/.test(msg.payload)) return null;\n    level = Number(msg.payload);\n}\nif (!Number.isInteger(level) || level < 0 || level > 100) return null;\nconst userId = msg.topic === 'water/level' ? env.get('GROUP3_USER_ID') : msg.topic.split('/')[1];\nif (!userId) {\n    node.warn('Chưa cấu hình chủ thiết bị; không ghi mức nước.');\n    return null;\n}\nmsg.params = [userId, level];\nreturn msg;",
+        "func": "if (msg.topic !== 'water/level') return null;\nconst level = msg.payload?.water;\nif (!Number.isInteger(level) || level < 0 || level > 100) return null;\nconst userId = env.get('GROUP3_USER_ID');\nif (!userId) {\n    node.warn('Chưa cấu hình chủ thiết bị; không ghi mức nước.');\n    return null;\n}\nmsg.params = [userId, level];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1772,8 +1811,8 @@
         "id": "77c1a7977d933f6e",
         "type": "function",
         "z": "74a61dd6ef64ec95",
-        "name": "Gửi msg bật đèn",
-        "func": "\nreturn msg;",
+        "name": "Gửi lệnh LED",
+        "func": "if (msg.payload !== 'ON' && msg.payload !== 'OFF') return null;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1792,10 +1831,10 @@
         "id": "c329fa11f6bb7e9c",
         "type": "mqtt out",
         "z": "74a61dd6ef64ec95",
-        "name": "GỬI YC BẬT ĐÈN",
+        "name": "Gửi lệnh LED ON/OFF",
         "topic": "led/set",
         "qos": "2",
-        "retain": "",
+        "retain": "true",
         "respTopic": "",
         "contentType": "",
         "userProps": "",
@@ -1821,27 +1860,6 @@
         "wires": [
             [
                 "272e11b5e86069dd"
-            ]
-        ]
-    },
-    {
-        "id": "43b19af6273b7e6c",
-        "type": "mqtt in",
-        "z": "74a61dd6ef64ec95",
-        "name": "Tank (legacy)",
-        "topic": "plant/+/tank",
-        "qos": "2",
-        "datatype": "utf8",
-        "broker": "6d08acfb402d5b2b",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 160,
-        "y": 100,
-        "wires": [
-            [
-                "aadad26508d26f8c"
             ]
         ]
     },
@@ -1909,7 +1927,7 @@
         "id": "ff9313feb10d4a87",
         "type": "inject",
         "z": "74a61dd6ef64ec95",
-        "name": "Hourly soil log",
+        "name": "Soil log every 10 seconds (demo)",
         "props": [
             {
                 "p": "payload"
@@ -1919,8 +1937,8 @@
                 "vt": "str"
             }
         ],
-        "repeat": "",
-        "crontab": "0 * * * *",
+        "repeat": "10",
+        "crontab": "",
         "once": false,
         "onceDelay": "2",
         "topic": "",
@@ -1938,8 +1956,8 @@
         "id": "0212624576518727",
         "type": "function",
         "z": "74a61dd6ef64ec95",
-        "name": "Prepare hourly soil reading",
-        "func": "const sample = flow.get('latestSoil');\nconst hour = Math.floor(Date.now() / 3600000) * 3600000;\nif (!sample || sample.owner !== env.get('GROUP3_USER_ID') || sample.received < hour - 3600000) return null;\nmsg.params = [sample.owner, sample.moist, new Date(hour).toISOString()];\nreturn msg;",
+        "name": "Prepare 10-second soil reading",
+        "func": "const sample = flow.get('latestSoil');\nconst now = Date.now();\nconst interval = Math.floor(now / 10000) * 10000;\nif (!sample || sample.owner !== env.get('GROUP3_USER_ID') || sample.received < now - 20000) return null;\nmsg.params = [sample.owner, sample.moist, new Date(interval).toISOString()];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1958,7 +1976,7 @@
         "id": "ab92457f955c6acc",
         "type": "postgresql",
         "z": "74a61dd6ef64ec95",
-        "name": "Insert hourly moisture",
+        "name": "Insert 10-second moisture (demo)",
         "query": "INSERT INTO public.moisture_log (user_id, moist, created)\nSELECT $1, $2, $3\nWHERE NOT EXISTS (\n    SELECT 1 FROM public.moisture_log\n    WHERE user_id = $1 AND created = $3\n) RETURNING user_id;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
@@ -2110,8 +2128,8 @@
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": "24",
-        "removeOlderUnit": "3600",
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -2407,8 +2425,8 @@
         "id": "soil-read",
         "type": "postgresql",
         "z": "5f07db5afb3d0fc5",
-        "name": "Soil history: 24 hours",
-        "query": "SELECT created, moist\nFROM public.moisture_log\nWHERE user_id = $1 AND created > now() - interval '24 hours' AND created <= now()\nORDER BY created ASC;",
+        "name": "Soil history: last 10 minutes (demo)",
+        "query": "SELECT created, moist\nFROM public.moisture_log\nWHERE user_id = $1 AND created > now() - interval '10 minutes' AND created <= now()\nORDER BY created ASC;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
@@ -2425,8 +2443,8 @@
         "id": "soil-points",
         "type": "function",
         "z": "5f07db5afb3d0fc5",
-        "name": "Hourly chart points",
-        "func": "if (global.get('tankSessions')?.[msg._client?.socketId] !== msg.params[0]) return null;\nconst points = [];\nlet previous;\nfor (const row of msg.payload) {\n    const x = new Date(row.created).getTime();\n    if (x - previous >= 7200000) points.push({x: previous + 3600000, y: null});\n    points.push({x, y: row.moist == null ? null : Number(row.moist)});\n    previous = x;\n}\nmsg.topic = 'Độ ẩm đất';\nmsg.payload = points;\nreturn msg;",
+        "name": "10-second chart points",
+        "func": "if (global.get('tankSessions')?.[msg._client?.socketId] !== msg.params[0]) return null;\nconst points = [];\nlet previous;\nfor (const row of msg.payload) {\n    const x = new Date(row.created).getTime();\n    const y = row.moist == null ? null : Number(row.moist);\n    if (!Number.isFinite(x) || (y !== null && (!Number.isFinite(y) || y < 0 || y > 100))) continue;\n    if (previous !== undefined && x - previous >= 20000) points.push({x: previous + 10000, y: null});\n    points.push({x, y});\n    previous = x;\n}\nmsg.topic = 'Độ ẩm đất';\nmsg.payload = points;\nreturn msg;",
         "outputs": 1,
         "x": 790,
         "y": 500,
