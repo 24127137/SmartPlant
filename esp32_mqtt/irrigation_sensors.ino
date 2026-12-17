@@ -1,3 +1,5 @@
+
+//Doc pin 8 lần tính trung bình tránh nhiễu
 int readADC(int pin) {
   long total = 0;
   for (int i = 0; i < 8; i++) {
@@ -6,10 +8,12 @@ int readADC(int pin) {
   return total / 8;
 }
 
+//map giá trị
 int mapSensorPercent(int raw, int rawAtZeroPercent, int rawAtHundredPercent) {
   return constrain(map(raw, rawAtZeroPercent, rawAtHundredPercent, 0, 100), 0, 100);
 }
 
+//đọc ensore mực nước độ ẩm
 void readSensors() {
   const int waterRaw = readADC(WATER_PIN);
   const int soilRaw = readADC(SOIL_PIN);
@@ -18,6 +22,7 @@ void readSensors() {
   soilMoisture = mapSensorPercent(soilRaw, SOIL_DRY_ADC, SOIL_WET_ADC);
 }
 
+//ktra mực nước, hết thì k tưới được
 void checkWaterLevel() {
   if (waterLevel < WATER_MIN) {
     const bool wasRunning = RELAYRunning;
@@ -45,6 +50,7 @@ void enforceRelayTimeout() {
   }
 }
 
+//F03
 void automaticWatering() {
   // Sau khi chạm giới hạn 30 giây, chỉ cho phép một lượt tưới mới
   // khi đất đã đạt ngưỡng ẩm trở lại; không bật/tắt bơm liên tục.

@@ -118,6 +118,7 @@ void loop() {
   const unsigned long now = millis();
   enforceRelayTimeout();
 
+  // F01, F03
   if (now - lastSensor >= SENSOR_INTERVAL) {
     lastSensor = now;
     readSensors();
