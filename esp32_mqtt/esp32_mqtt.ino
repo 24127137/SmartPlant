@@ -73,7 +73,7 @@ void publishTelemetry();
 void publishHistory();
 void mqttCallback(char *topic, byte *payload, unsigned int length);
 void maintainConnection();
-void handleSerial();
+
 
 void setup() {
   Serial.begin(115200);
@@ -122,7 +122,7 @@ void loop() {
     automaticWatering();
   }
 
-  handleSerial();
+
 
   if (now - lastTelemetry >= TELEMETRY_INTERVAL) {
     lastTelemetry = now;
