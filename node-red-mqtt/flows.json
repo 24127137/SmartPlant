@@ -254,7 +254,7 @@
         "name": "Control",
         "ui": "6b7689c284d3e04a",
         "path": "/control",
-        "icon": "home",
+        "icon": "cog",
         "layout": "grid",
         "theme": "832450bb07ee51e2",
         "breakpoints": [
@@ -292,7 +292,7 @@
         "name": "Statistic",
         "ui": "6b7689c284d3e04a",
         "path": "/statistic",
-        "icon": "home",
+        "icon": "chart-bar",
         "layout": "grid",
         "theme": "832450bb07ee51e2",
         "breakpoints": [
@@ -375,7 +375,7 @@
     {
         "id": "dd53c5afca309ccf",
         "type": "ui-group",
-        "name": "Image",
+        "name": "Tổng quan",
         "page": "61ca7682718ec193",
         "width": 6,
         "height": 1,
@@ -425,7 +425,7 @@
         "type": "ui-group",
         "name": "Moist now",
         "page": "4db24afa44749ac5",
-        "width": "12",
+        "width": "6",
         "height": 1,
         "order": 1,
         "showTitle": false,
@@ -441,7 +441,7 @@
         "type": "ui-group",
         "name": "Tank Level",
         "page": "4db24afa44749ac5",
-        "width": "12",
+        "width": "6",
         "height": 1,
         "order": 2,
         "showTitle": false,
@@ -711,8 +711,8 @@
         "outputs": 1,
         "inputMode": "payload",
         "actions": [],
-        "x": 730,
-        "y": 620,
+        "x": 750,
+        "y": 540,
         "wires": [
             [
                 "d8e65a9f9bdd18f1",
@@ -738,8 +738,8 @@
         "raw": false,
         "className": "",
         "name": "WRONG",
-        "x": 680,
-        "y": 760,
+        "x": 780,
+        "y": 660,
         "wires": [
             []
         ]
@@ -813,7 +813,7 @@
         "finalize": "",
         "libs": [],
         "x": 620,
-        "y": 680,
+        "y": 660,
         "wires": [
             [
                 "2070612ea14847d4"
@@ -926,8 +926,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 970,
-        "y": 620,
+        "x": 1000,
+        "y": 540,
         "wires": [
             []
         ]
@@ -944,8 +944,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 790,
-        "y": 760,
+        "x": 710,
+        "y": 600,
         "wires": [
             []
         ]
@@ -959,8 +959,8 @@
         "links": [
             "soil-history-in"
         ],
-        "x": 890,
-        "y": 660,
+        "x": 920,
+        "y": 580,
         "wires": []
     },
     {
@@ -1421,7 +1421,7 @@
         "order": 1,
         "width": 0,
         "height": 0,
-        "content": "# Markdown Content\n\nTree img",
+        "content": "# Smart Plant\n\nChăm cây thông minh, tưới đúng lúc, tiết kiệm nước.\n\n- **Home:** theo dõi độ ẩm đất và mực nước.\n- **Control:** điều khiển đèn và xem trạng thái tưới.\n- **Statistic:** xem biểu đồ độ ẩm theo thời gian.",
         "className": "",
         "x": 170,
         "y": 440,
@@ -2023,7 +2023,6 @@
         "id": "f060000000000003",
         "type": "http request",
         "z": "74a61dd6ef64ec95",
-        "d": true,
         "name": "Pushsafer HTTP",
         "method": "GET",
         "ret": "txt",
@@ -2209,7 +2208,7 @@
         "order": 1,
         "value": "payload",
         "valueType": "msg",
-        "width": "12",
+        "width": "6",
         "height": "6",
         "gtype": "gauge-34",
         "gstyle": "needle",
@@ -2234,20 +2233,14 @@
                 "textType": "label"
             },
             {
-                "from": "40",
+                "from": "60",
                 "color": "#5cd65c",
                 "text": "",
                 "textType": "label"
             },
             {
-                "from": "80",
-                "color": "#ffff00",
-                "text": "",
-                "textType": "label"
-            },
-            {
                 "from": "90",
-                "color": "#ff0000",
+                "color": "#ffff00",
                 "text": "",
                 "textType": "label"
             }
@@ -2275,7 +2268,7 @@
         "order": 1,
         "value": "payload",
         "valueType": "msg",
-        "width": "12",
+        "width": "6",
         "height": "6",
         "gtype": "gauge-tank",
         "gstyle": "needle",
@@ -2294,7 +2287,7 @@
                 "textType": "env"
             },
             {
-                "from": "15",
+                "from": "25",
                 "color": "#55dbec",
                 "text": "%",
                 "textType": "env"
