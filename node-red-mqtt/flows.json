@@ -564,7 +564,8 @@
         "env": [],
         "modules": {
             "@flowfuse/node-red-dashboard": "1.39.0",
-            "node-red-contrib-postgresql": "0.16.2"
+            "node-red-contrib-postgresql": "0.16.2",
+            "node-red-node-email": "5.2.5"
         }
     },
     {
@@ -1816,8 +1817,8 @@
         "type": "function",
         "z": "74a61dd6ef64ec95",
         "name": "Live tank → dashboard",
-        "func": "const level = msg.payload?.water;\nconst ownerId = msg.params?.[0];\nif (!Number.isInteger(level) || !ownerId) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, owner] of Object.entries(sessions)) {\n    if (owner === String(ownerId)) {\n        node.send({payload: level, _client: {socketId}});\n    }\n}\nreturn null;",
-        "outputs": 1,
+        "func": "const level = msg.payload?.water;\nconst ownerId = msg.params?.[0];\nif (!Number.isInteger(level) || !ownerId) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, owner] of Object.entries(sessions)) {\n    if (owner === String(ownerId)) {\n        node.send({payload: level, _client: {socketId}});\n    }\n}\n\nconst alerted = flow.get('tankAlerted') || {};\nconst userId = String(ownerId);\nif (level < 15 && !alerted[userId]) {\n    alerted[userId] = true;\n    flow.set('tankAlerted', alerted);\n    return [null, {params: [ownerId], level}];\n}\nif (level >= 15) {\n    delete alerted[userId];\n    flow.set('tankAlerted', alerted);\n}\nreturn [null, null];",
+        "outputs": 2,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
@@ -1829,6 +1830,9 @@
             [
                 "b2c41e32ddb94a42",
                 "tank-live-stat-out"
+            ],
+            [
+                "tank-email-query"
             ]
         ]
     },
@@ -2130,6 +2134,78 @@
         "valueType": "str",
         "x": 670,
         "y": 780,
+        "wires": []
+    },
+    {
+        "id": "tank-email-query",
+        "type": "postgresql",
+        "z": "74a61dd6ef64ec95",
+        "name": "Get email for low tank alert",
+        "query": "SELECT email\nFROM public.user_data\nWHERE user_id = $1\nLIMIT 1;",
+        "postgreSQLConfig": "989864e47a43aaf0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 870,
+        "y": 320,
+        "wires": [
+            [
+                "tank-email-format",
+                "tank-email-debug"
+            ]
+        ]
+    },
+    {
+        "id": "tank-email-format",
+        "type": "function",
+        "z": "74a61dd6ef64ec95",
+        "name": "Format low tank email",
+        "func": "const row = Array.isArray(msg.payload) ? msg.payload[0] : msg.payload;\nif (!row?.email) {\n    node.warn('Không tìm thấy email cho user_id: ' + msg.params?.[0]);\n    return null;\n}\nmsg.to = row.email;\nmsg.topic = 'Cảnh báo mực nước thấp.';\nmsg.payload = 'Mực trong bồn hiện thấp hơn ngưỡng 15%.';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1070,
+        "y": 320,
+        "wires": [
+            [
+                "tank-email-send"
+            ]
+        ]
+    },
+    {
+        "id": "tank-email-debug",
+        "type": "debug",
+        "z": "74a61dd6ef64ec95",
+        "name": "Debug low tank email query",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1050,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "tank-email-send",
+        "type": "e-mail",
+        "z": "74a61dd6ef64ec95",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "secure": true,
+        "tls": true,
+        "name": "",
+        "dname": "Low tank email",
+        "x": 1300,
+        "y": 320,
         "wires": []
     },
     {

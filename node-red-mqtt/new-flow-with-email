@@ -1,6 +1,6 @@
 [
     {
-        "id": "6da23441ae5ce226",
+        "id": "95a0737434093160",
         "type": "tab",
         "label": "Log In",
         "disabled": false,
@@ -8,7 +8,7 @@
         "env": []
     },
     {
-        "id": "aa6c7ab1675f8c74",
+        "id": "510e9b68186b5049",
         "type": "tab",
         "label": "Sign Up",
         "disabled": false,
@@ -16,7 +16,7 @@
         "env": []
     },
     {
-        "id": "585a7fed24622dc6",
+        "id": "b3f94f4ae1e7f943",
         "type": "tab",
         "label": "Home",
         "disabled": false,
@@ -24,7 +24,7 @@
         "env": []
     },
     {
-        "id": "dcda64fdb2f34ba9",
+        "id": "e008e12984f593c5",
         "type": "tab",
         "label": "Control",
         "disabled": false,
@@ -48,7 +48,7 @@
         ]
     },
     {
-        "id": "ea48b5e906c2ed26",
+        "id": "735026642007d450",
         "type": "tab",
         "label": "Statistic",
         "disabled": false,
@@ -588,9 +588,9 @@
         "tab": ""
     },
     {
-        "id": "8bc3cc9595947654",
+        "id": "ad08d67831dcb887",
         "type": "ui-text",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "group": "e052930baefb55b8",
         "order": 1,
         "width": "12",
@@ -612,9 +612,9 @@
         "wires": []
     },
     {
-        "id": "cdf222e5829e5873",
+        "id": "facab2cdd433c065",
         "type": "ui-text",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "group": "95c4cce6926cb773",
         "order": 1,
         "width": "12",
@@ -636,9 +636,9 @@
         "wires": []
     },
     {
-        "id": "ef4531286afeccaa",
+        "id": "74f80dee20958cbb",
         "type": "ui-form",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "",
         "group": "95c4cce6926cb773",
         "label": "",
@@ -679,14 +679,14 @@
         "y": 160,
         "wires": [
             [
-                "e312d1846176aa45"
+                "1a661798a61dc26f"
             ]
         ]
     },
     {
-        "id": "e75f5fa4821d5595",
+        "id": "b48263d7354e94b0",
         "type": "switch",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "",
         "property": "result",
         "propertyType": "msg",
@@ -707,19 +707,19 @@
         "y": 440,
         "wires": [
             [
-                "a509e93bd194b2b6",
-                "e33278e37b51f746",
-                "bd9bad8dbbd11ab5"
+                "5e0ac9ef82d4e7b0",
+                "336e068ffc1c6e41",
+                "781f6450db6360ea"
             ],
             [
-                "da87f8809c8ed33f"
+                "4ade3dec0af6dbd5"
             ]
         ]
     },
     {
-        "id": "86ef0e12d459bd7e",
+        "id": "ee5920762445dbad",
         "type": "ui-control",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "HOME CHNAGE",
         "ui": "6b7689c284d3e04a",
         "events": "all",
@@ -730,15 +730,15 @@
         "y": 620,
         "wires": [
             [
-                "eb650de550678858",
-                "7c8ebd497f70d40f"
+                "c7abbf460169f5fb",
+                "2a54aadece99a3e3"
             ]
         ]
     },
     {
-        "id": "c8cc0c076dde8148",
+        "id": "ffd103b304934cf4",
         "type": "ui-notification",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "ui": "6b7689c284d3e04a",
         "position": "center center",
         "colorDefault": true,
@@ -760,9 +760,9 @@
         ]
     },
     {
-        "id": "530d3da217adbdde",
+        "id": "a7b92c9c86add401",
         "type": "debug",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "debug 1",
         "active": true,
         "tosidebar": true,
@@ -776,9 +776,9 @@
         "wires": []
     },
     {
-        "id": "e312d1846176aa45",
+        "id": "1a661798a61dc26f",
         "type": "function",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "Chuyen data",
         "func": "const email = String(msg.payload.email);\nconst password = msg.payload.password;\n\nmsg.params = [email, password];\nreturn msg;",
         "outputs": 1,
@@ -791,14 +791,14 @@
         "y": 220,
         "wires": [
             [
-                "74e1ba162116de4f"
+                "0ced8b91d85998e1"
             ]
         ]
     },
     {
-        "id": "a509e93bd194b2b6",
+        "id": "5e0ac9ef82d4e7b0",
         "type": "function",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "Chuyen tranfg",
         "func": "const showPage = RED.util.cloneMessage(msg);\nshowPage.payload = {\n    pages: {\n        show: ['Home', 'Control', 'Statistic'],\n        hide: ['Log In']\n    }\n}\n\nconst setPage = RED.util.cloneMessage(msg);\nsetPage.payload = {\"page\": \"Home\"};\n\nreturn [[setPage, showPage]];",
         "outputs": 1,
@@ -811,14 +811,14 @@
         "y": 480,
         "wires": [
             [
-                "86ef0e12d459bd7e"
+                "ee5920762445dbad"
             ]
         ]
     },
     {
-        "id": "da87f8809c8ed33f",
+        "id": "4ade3dec0af6dbd5",
         "type": "function",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "function 1",
         "func": "msg.payload = \"Email or password incorrect!\";\nreturn msg;",
         "outputs": 1,
@@ -831,14 +831,14 @@
         "y": 680,
         "wires": [
             [
-                "c8cc0c076dde8148"
+                "ffd103b304934cf4"
             ]
         ]
     },
     {
-        "id": "74e1ba162116de4f",
+        "id": "0ced8b91d85998e1",
         "type": "postgresql",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "",
         "query": "SELECT id, email\nFROM public.user_data\nWHERE email = $1\nAND password = $2\nLIMIT 1;",
         "postgreSQLConfig": "989864e47a43aaf0",
@@ -849,15 +849,15 @@
         "y": 300,
         "wires": [
             [
-                "530d3da217adbdde",
-                "92343bb8b26f6f5d"
+                "a7b92c9c86add401",
+                "5972a91c0980f09f"
             ]
         ]
     },
     {
-        "id": "92343bb8b26f6f5d",
+        "id": "5972a91c0980f09f",
         "type": "function",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "Chuyeen data postgres sang so do output postgres ko phai 1 hoac 0",
         "func": "let result = msg.payload;\nif (Array.isArray(result) && result.length > 0) {\n    msg.result = 1;\n}\nelse {\n    msg.result = 0;\n}\nreturn msg;",
         "outputs": 1,
@@ -870,14 +870,14 @@
         "y": 360,
         "wires": [
             [
-                "e75f5fa4821d5595"
+                "b48263d7354e94b0"
             ]
         ]
     },
     {
-        "id": "8e821635f2e4f928",
+        "id": "67b15fb532f3370e",
         "type": "ui-button",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "group": "95c4cce6926cb773",
         "name": "",
         "label": "Sign Up",
@@ -912,9 +912,9 @@
         ]
     },
     {
-        "id": "e33278e37b51f746",
+        "id": "336e068ffc1c6e41",
         "type": "function",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "SET USER",
         "func": "global.set('currentUserId', msg.payload[0].id);\nglobal.set('currentUserEmail', msg.userEmail);\nreturn null;",
         "outputs": 1,
@@ -930,9 +930,9 @@
         ]
     },
     {
-        "id": "eb650de550678858",
+        "id": "c7abbf460169f5fb",
         "type": "function",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "Forget disconnected viewer",
         "func": "if (msg.payload !== 'lost' || !msg._client?.socketId) return null;\nconst sessions = global.get('tankSessions') || {};\ndelete sessions[msg._client.socketId];\nglobal.set('tankSessions', sessions);\nreturn null;",
         "outputs": 1,
@@ -948,9 +948,9 @@
         ]
     },
     {
-        "id": "bd9bad8dbbd11ab5",
+        "id": "781f6450db6360ea",
         "type": "function",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "Track tank viewer",
         "func": "const socket = msg._client?.socketId;\nif (!socket) return null;\nconst sessions = global.get('tankSessions') || {};\nsessions[socket] = String(msg.payload[0].id);\nglobal.set('tankSessions', sessions);\nreturn null;",
         "outputs": 1,
@@ -966,22 +966,22 @@
         ]
     },
     {
-        "id": "7c8ebd497f70d40f",
+        "id": "2a54aadece99a3e3",
         "type": "link out",
-        "z": "6da23441ae5ce226",
+        "z": "95a0737434093160",
         "name": "Soil history: page",
         "mode": "link",
         "links": [
-            "67cbe96426aafd15"
+            "89375841482efb8c"
         ],
         "x": 890,
         "y": 660,
         "wires": []
     },
     {
-        "id": "4d026ed48e39c673",
+        "id": "9b464caac82fafc6",
         "type": "ui-text",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "group": "0b4a4503f94a893e",
         "order": 1,
         "width": "12",
@@ -1003,9 +1003,9 @@
         "wires": []
     },
     {
-        "id": "b928a890c5d89a50",
+        "id": "429e993161fe8748",
         "type": "ui-text",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "group": "b34ab86df78a9c8f",
         "order": 1,
         "width": "12",
@@ -1027,9 +1027,9 @@
         "wires": []
     },
     {
-        "id": "71ea41d689a1fef7",
+        "id": "5d3b34a6f3ce1eaa",
         "type": "ui-form",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "",
         "group": "b34ab86df78a9c8f",
         "label": "",
@@ -1078,14 +1078,14 @@
         "y": 160,
         "wires": [
             [
-                "26aa53c71d7fa431"
+                "7d2228aeb9f6cb47"
             ]
         ]
     },
     {
-        "id": "47f2cf88a5122465",
+        "id": "72832864931b7d46",
         "type": "switch",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "",
         "property": "result",
         "propertyType": "msg",
@@ -1106,17 +1106,17 @@
         "y": 440,
         "wires": [
             [
-                "bbf537b05f33a7c3"
+                "8b69b288448ef02a"
             ],
             [
-                "7040d378b7ebbb02"
+                "9d9e85fa07147e97"
             ]
         ]
     },
     {
-        "id": "e6832106e99f59ac",
+        "id": "7afd5cd37be5b735",
         "type": "ui-control",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "LOGIN CHNAGE",
         "ui": "6b7689c284d3e04a",
         "events": "all",
@@ -1129,9 +1129,9 @@
         ]
     },
     {
-        "id": "d79e3eb6054b3b3e",
+        "id": "d3d2d6bf30bbdf16",
         "type": "ui-notification",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "ui": "6b7689c284d3e04a",
         "position": "center center",
         "colorDefault": true,
@@ -1156,9 +1156,9 @@
         ]
     },
     {
-        "id": "878fc4cd1715acf3",
+        "id": "7667013a2926fab2",
         "type": "debug",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "debug 2",
         "active": true,
         "tosidebar": true,
@@ -1172,9 +1172,9 @@
         "wires": []
     },
     {
-        "id": "26aa53c71d7fa431",
+        "id": "7d2228aeb9f6cb47",
         "type": "function",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "Check data",
         "func": "const email = String(msg.payload.email);\nconst password = msg.payload.password;\nconst repass = msg.payload.rep_pass;\n\nif (password != repass) {\n    msg.payload = \"Reentered password incorrect\";\n    return [null, msg];\n}\n\nmsg.userEmail = email;\nmsg.userPass = password;\nmsg.params = [email];\nreturn [msg, null]; ",
         "outputs": 1,
@@ -1187,15 +1187,15 @@
         "y": 220,
         "wires": [
             [
-                "3de229c7127e220c",
-                "987bafc1fb22842c"
+                "4c088aac0b333ec2",
+                "db37f12b9e33845f"
             ]
         ]
     },
     {
-        "id": "bbf537b05f33a7c3",
+        "id": "8b69b288448ef02a",
         "type": "function",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "bao loi trung email",
         "func": "msg.payload = \"Email has already linked to an account.\";\nreturn msg;",
         "outputs": 1,
@@ -1208,14 +1208,14 @@
         "y": 440,
         "wires": [
             [
-                "d79e3eb6054b3b3e"
+                "d3d2d6bf30bbdf16"
             ]
         ]
     },
     {
-        "id": "b6dea503910b745a",
+        "id": "a27509a19f6d7f78",
         "type": "function",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "Ve trang log in",
         "func": "msg.payload = { \"page\": \"Log In\" };\nreturn msg;",
         "outputs": 1,
@@ -1228,14 +1228,14 @@
         "y": 620,
         "wires": [
             [
-                "e6832106e99f59ac"
+                "7afd5cd37be5b735"
             ]
         ]
     },
     {
-        "id": "987bafc1fb22842c",
+        "id": "db37f12b9e33845f",
         "type": "postgresql",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "",
         "query": "SELECT email\nFROM public.user_data\nWHERE email = $1\nLIMIT 1;",
         "postgreSQLConfig": "989864e47a43aaf0",
@@ -1246,15 +1246,15 @@
         "y": 300,
         "wires": [
             [
-                "878fc4cd1715acf3",
-                "57127ef67b98023a"
+                "7667013a2926fab2",
+                "1aee46e9846c6e8e"
             ]
         ]
     },
     {
-        "id": "57127ef67b98023a",
+        "id": "1aee46e9846c6e8e",
         "type": "function",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "Tim email trong postgres thay ton tai tk",
         "func": "let result = msg.payload;\nif (Array.isArray(result) && result.length > 0) {\n    msg.result = 1;\n}\nelse {\n    msg.result = 0;\n}\n\nreturn msg;",
         "outputs": 1,
@@ -1267,14 +1267,14 @@
         "y": 380,
         "wires": [
             [
-                "47f2cf88a5122465"
+                "72832864931b7d46"
             ]
         ]
     },
     {
-        "id": "d5f2557c20a08786",
+        "id": "4d81baaad3fc9bb2",
         "type": "ui-button",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "group": "b34ab86df78a9c8f",
         "name": "",
         "label": "Log In",
@@ -1309,9 +1309,9 @@
         ]
     },
     {
-        "id": "3de229c7127e220c",
+        "id": "4c088aac0b333ec2",
         "type": "debug",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "debug 3",
         "active": true,
         "tosidebar": true,
@@ -1325,9 +1325,9 @@
         "wires": []
     },
     {
-        "id": "6917e6e5c1778d59",
+        "id": "d0042c462b9747c4",
         "type": "postgresql",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "",
         "query": "INSERT INTO public.user_data (email, password)\nVALUES ($1, $2);",
         "postgreSQLConfig": "989864e47a43aaf0",
@@ -1338,15 +1338,15 @@
         "y": 560,
         "wires": [
             [
-                "b6dea503910b745a",
-                "4d4edd3c63e0a85e"
+                "a27509a19f6d7f78",
+                "5736dce060a32f1a"
             ]
         ]
     },
     {
-        "id": "4d4edd3c63e0a85e",
+        "id": "5736dce060a32f1a",
         "type": "debug",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "debug 4",
         "active": true,
         "tosidebar": true,
@@ -1360,9 +1360,9 @@
         "wires": []
     },
     {
-        "id": "7040d378b7ebbb02",
+        "id": "9d9e85fa07147e97",
         "type": "function",
-        "z": "aa6c7ab1675f8c74",
+        "z": "510e9b68186b5049",
         "name": "Chuyen data",
         "func": "const email = msg.userEmail;\nconst pass = msg.userPass;\n\nmsg.params = [email, pass];\nreturn msg;",
         "outputs": 1,
@@ -1375,14 +1375,14 @@
         "y": 500,
         "wires": [
             [
-                "6917e6e5c1778d59"
+                "d0042c462b9747c4"
             ]
         ]
     },
     {
-        "id": "12a49ebd2741aa6f",
+        "id": "d075191fc57857bd",
         "type": "ui-text",
-        "z": "585a7fed24622dc6",
+        "z": "b3f94f4ae1e7f943",
         "group": "b750b6cd53cfac6a",
         "order": 1,
         "width": 0,
@@ -1404,15 +1404,15 @@
         "wires": []
     },
     {
-        "id": "45ce4fcdb9bdbac5",
+        "id": "be8c2189210d5394",
         "type": "ui-text",
-        "z": "585a7fed24622dc6",
+        "z": "b3f94f4ae1e7f943",
         "group": "b750b6cd53cfac6a",
         "order": 2,
         "width": 0,
         "height": 0,
         "name": "",
-        "label": "Latest moist:",
+        "label": "Moist",
         "format": "{{msg.payload}}",
         "layout": "row-center",
         "style": false,
@@ -1423,14 +1423,14 @@
         "className": "{{msg.payload}} %",
         "value": "payload",
         "valueType": "msg",
-        "x": 890,
+        "x": 870,
         "y": 200,
         "wires": []
     },
     {
-        "id": "c7e712f7694f90c5",
+        "id": "b9ad6922750fbdaf",
         "type": "inject",
-        "z": "585a7fed24622dc6",
+        "z": "b3f94f4ae1e7f943",
         "name": "Lấy data từ postgres",
         "props": [
             {
@@ -1452,14 +1452,14 @@
         "y": 140,
         "wires": [
             [
-                "79e1b4fbe679f5a8"
+                "2b94f34c410b2741"
             ]
         ]
     },
     {
-        "id": "e42a5308f9d58288",
+        "id": "ac0a4fd23c9eece3",
         "type": "postgresql",
-        "z": "585a7fed24622dc6",
+        "z": "b3f94f4ae1e7f943",
         "name": "",
         "query": "SELECT moist, created\nFROM public.moisture_log\nWHERE user_id = $1\nORDER BY created DESC\nLIMIT 1;",
         "postgreSQLConfig": "989864e47a43aaf0",
@@ -1470,16 +1470,16 @@
         "y": 140,
         "wires": [
             [
-                "5246a551cc485782",
-                "a3b47c966a40d0b5"
+                "7682cd5b8ffb9909",
+                "f8159e1598776c96"
             ]
         ]
     },
     {
-        "id": "5246a551cc485782",
+        "id": "7682cd5b8ffb9909",
         "type": "function",
-        "z": "585a7fed24622dc6",
-        "name": "moist ",
+        "z": "b3f94f4ae1e7f943",
+        "name": "function 2",
         "func": "const rows = msg.payload;\n\nif (rows.length == 0) {\n    msg.payload = \"Chưa có dữ liệu.\";\n    return msg;\n}\n\nconst moist = rows[0].moist;\nmsg.payload = moist + '%';\n\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
@@ -1487,18 +1487,42 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 690,
+        "x": 700,
         "y": 200,
         "wires": [
             [
-                "45ce4fcdb9bdbac5"
+                "be8c2189210d5394"
             ]
         ]
     },
     {
-        "id": "a3b47c966a40d0b5",
+        "id": "d6989452f1dd1ae5",
+        "type": "ui-text",
+        "z": "b3f94f4ae1e7f943",
+        "group": "b750b6cd53cfac6a",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Water tank",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 550,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "f8159e1598776c96",
         "type": "debug",
-        "z": "585a7fed24622dc6",
+        "z": "b3f94f4ae1e7f943",
         "name": "debug 5",
         "active": true,
         "tosidebar": true,
@@ -1513,9 +1537,25 @@
         "wires": []
     },
     {
-        "id": "79e1b4fbe679f5a8",
+        "id": "993bca340f3fce58",
+        "type": "link in",
+        "z": "b3f94f4ae1e7f943",
+        "name": "Tank level",
+        "links": [
+            "d23aeb492f494893"
+        ],
+        "x": 350,
+        "y": 320,
+        "wires": [
+            [
+                "d6989452f1dd1ae5"
+            ]
+        ]
+    },
+    {
+        "id": "2b94f34c410b2741",
         "type": "function",
-        "z": "585a7fed24622dc6",
+        "z": "b3f94f4ae1e7f943",
         "name": "TIMF USER",
         "func": "const userId = global.get('currentUserId');\n\nif (!userId) {\n    msg.payload = 'Chưa đăng nhập';\n    return [null, msg];     \n}\n\nmsg.params = [userId];     \nreturn [msg, null];         ",
         "outputs": 1,
@@ -1528,15 +1568,15 @@
         "y": 140,
         "wires": [
             [
-                "e42a5308f9d58288",
-                "8490b15810c197db"
+                "ac0a4fd23c9eece3",
+                "19918b00bd1ee59d"
             ]
         ]
     },
     {
-        "id": "8490b15810c197db",
+        "id": "19918b00bd1ee59d",
         "type": "debug",
-        "z": "585a7fed24622dc6",
+        "z": "b3f94f4ae1e7f943",
         "name": "debug 6",
         "active": true,
         "tosidebar": true,
@@ -1550,148 +1590,35 @@
         "wires": []
     },
     {
-        "id": "452514ccbd031dd8",
-        "type": "function",
-        "z": "585a7fed24622dc6",
-        "name": "TIMF USER",
-        "func": "const userId = global.get('currentUserId');\n\nif (!userId) {\n    msg.payload = 'Chưa đăng nhập';\n    return [null, msg];     \n}\n\nmsg.params = [userId];     \nreturn [msg, null];     ",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 450,
-        "y": 360,
-        "wires": [
-            [
-                "689bc0d07f6b477e"
-            ]
-        ]
-    },
-    {
-        "id": "689bc0d07f6b477e",
-        "type": "postgresql",
-        "z": "585a7fed24622dc6",
-        "name": "",
-        "query": "SELECT water_lv, created\nFROM public.tank_log\nWHERE user_id = $1\nORDER BY created DESC\nLIMIT 1;",
-        "postgreSQLConfig": "989864e47a43aaf0",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 650,
-        "y": 360,
-        "wires": [
-            [
-                "96090a15da2903cb",
-                "e70aad95d0592816"
-            ]
-        ]
-    },
-    {
-        "id": "2ba0b09a9de10552",
-        "type": "inject",
-        "z": "585a7fed24622dc6",
-        "name": "Lấy data từ postgres",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "30",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "2",
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 180,
-        "y": 360,
-        "wires": [
-            [
-                "452514ccbd031dd8"
-            ]
-        ]
-    },
-    {
-        "id": "96090a15da2903cb",
-        "type": "function",
-        "z": "585a7fed24622dc6",
-        "name": "tank",
-        "func": "const rows = msg.payload;\n\nif (rows.length == 0) {\n    msg.payload = \"Chưa có dữ liệu.\";\n    return msg;\n}\n\nconst tank = rows[0].water_lv;\nmsg.payload = tank + '%';\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 710,
-        "y": 420,
-        "wires": [
-            [
-                "0787576aa28a0857"
-            ]
-        ]
-    },
-    {
-        "id": "0787576aa28a0857",
-        "type": "ui-text",
-        "z": "585a7fed24622dc6",
-        "group": "b750b6cd53cfac6a",
-        "order": 3,
-        "width": 0,
-        "height": 0,
-        "name": "",
-        "label": "Latest tank:",
-        "format": "{{msg.payload}}",
-        "layout": "row-center",
-        "style": false,
-        "font": "",
-        "fontSize": 16,
-        "color": "#717171",
-        "wrapText": false,
-        "className": "{{msg.payload}} %",
-        "value": "payload",
-        "valueType": "msg",
-        "x": 910,
-        "y": 420,
-        "wires": []
-    },
-    {
-        "id": "e70aad95d0592816",
-        "type": "debug",
-        "z": "585a7fed24622dc6",
-        "name": "debug 7",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 900,
-        "y": 360,
-        "wires": []
-    },
-    {
-        "id": "504212b78e0a0d51",
+        "id": "d23aeb492f494893",
         "type": "link out",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "Tank level",
         "mode": "link",
-        "links": [],
-        "x": 835,
+        "links": [
+            "993bca340f3fce58"
+        ],
+        "x": 750,
         "y": 160,
         "wires": []
     },
     {
-        "id": "290a8dbe547a6f3f",
+        "id": "341a7555836a6950",
+        "type": "link out",
+        "z": "e008e12984f593c5",
+        "name": "Live tank level → Statistic",
+        "mode": "link",
+        "links": [
+            "e6656a2895f0d2b7"
+        ],
+        "x": 745,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "ee7b55468602e284",
         "type": "ui-button",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "group": "31f0d415cc55b2a0",
         "name": "",
         "label": "Turn on light",
@@ -1719,20 +1646,59 @@
         "enablePointerup": false,
         "pointerupPayload": "",
         "pointerupPayloadType": "str",
-        "x": 160,
-        "y": 440,
+        "x": 150,
+        "y": 240,
         "wires": [
             [
-                "f16a7ed2500be7ea"
+                "689af966224bf103"
             ]
         ]
     },
     {
-        "id": "20f3b7d5de250488",
-        "type": "ui-text",
-        "z": "dcda64fdb2f34ba9",
+        "id": "eb8fcfbd596f4876",
+        "type": "ui-button",
+        "z": "e008e12984f593c5",
         "group": "31f0d415cc55b2a0",
+        "name": "",
+        "label": "Turn off light",
         "order": 2,
+        "width": "6",
+        "height": "2",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "689af966224bf103"
+            ]
+        ]
+    },
+    {
+        "id": "33a8c5eed78bd804",
+        "type": "ui-text",
+        "z": "e008e12984f593c5",
+        "group": "31f0d415cc55b2a0",
+        "order": 3,
         "width": "6",
         "height": "6",
         "name": "",
@@ -1747,14 +1713,14 @@
         "className": "{{msg.payload}}",
         "value": "payload",
         "valueType": "msg",
-        "x": 420,
-        "y": 620,
+        "x": 410,
+        "y": 560,
         "wires": []
     },
     {
-        "id": "cc724f57abddf6d1",
+        "id": "eb39418d5f621ef4",
         "type": "ui-gauge",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "Tank level",
         "group": "82b70d9a8fccebe7",
         "order": 1,
@@ -1805,18 +1771,18 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 920,
-        "y": 200,
+        "x": 800,
+        "y": 260,
         "wires": [
             []
         ]
     },
     {
-        "id": "f996a43dce94c6ad",
+        "id": "d4545a5de6bdf2ad",
         "type": "mqtt in",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "ESP32 telemetry",
-        "topic": "water/level",
+        "topic": "plant/telemetry",
         "qos": "2",
         "datatype": "json",
         "broker": "6d08acfb402d5b2b",
@@ -1828,135 +1794,115 @@
         "y": 60,
         "wires": [
             [
-                "274a590c48a58780"
+                "3a80c6742d2e1a54",
+                "b325437f23f877b5"
             ]
         ]
     },
     {
-        "id": "274a590c48a58780",
+        "id": "3a80c6742d2e1a54",
         "type": "function",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "Validate tank level",
-        "func": "let level;\nif (msg.topic === 'water/level') {\n    level = msg.payload?.water;\n} else {\n    if (!/^plant\\/[^/]+\\/tank$/.test(msg.topic) || !/^\\d{1,3}$/.test(msg.payload)) return null;\n    level = Number(msg.payload);\n}\nif (!Number.isInteger(level) || level < 0 || level > 100) return null;\nconst userId = msg.topic === 'water/level' ? env.get('GROUP3_USER_ID') : msg.topic.split('/')[1];\nif (!userId) {\n    node.warn('Chưa cấu hình chủ thiết bị; không ghi mức nước.');\n    return null;\n}\nmsg.params = [userId, level];\nreturn msg;",
+        "func": "if (msg.topic !== 'plant/telemetry') return null;\nconst level = msg.payload?.water;\nif (!Number.isInteger(level) || level < 0 || level > 100) return null;\nconst userId = env.get('GROUP3_USER_ID');\nif (!userId) {\n    node.warn('Chưa cấu hình chủ thiết bị; không ghi mức nước.');\n    return null;\n}\nmsg.params = [userId, level];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 390,
-        "y": 100,
+        "x": 270,
+        "y": 140,
         "wires": [
             [
-                "1c8c706b77d2425c"
+                "8e7ee71b3b034fc2",
+                "961e5ed1b9eaed30"
             ]
         ]
     },
     {
-        "id": "f16a7ed2500be7ea",
+        "id": "689af966224bf103",
         "type": "function",
-        "z": "dcda64fdb2f34ba9",
-        "name": "Gửi msg bật đèn",
-        "func": "\nreturn msg;",
+        "z": "e008e12984f593c5",
+        "name": "Gửi lệnh LED",
+        "func": "if (msg.payload !== 'ON' && msg.payload !== 'OFF') return null;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 380,
-        "y": 440,
+        "x": 370,
+        "y": 340,
         "wires": [
             [
-                "e305d8908b32588c"
+                "547405c49f3d77a0"
             ]
         ]
     },
     {
-        "id": "e305d8908b32588c",
+        "id": "547405c49f3d77a0",
         "type": "mqtt out",
-        "z": "dcda64fdb2f34ba9",
-        "name": "GỬI YC BẬT ĐÈN",
+        "z": "e008e12984f593c5",
+        "name": "Gửi lệnh LED ON/OFF",
         "topic": "led/set",
         "qos": "2",
-        "retain": "",
+        "retain": "true",
         "respTopic": "",
         "contentType": "",
         "userProps": "",
         "correl": "",
         "expiry": "",
         "broker": "6d08acfb402d5b2b",
-        "x": 680,
-        "y": 440,
+        "x": 670,
+        "y": 340,
         "wires": []
     },
     {
-        "id": "1c8c706b77d2425c",
+        "id": "961e5ed1b9eaed30",
         "type": "postgresql",
-        "z": "dcda64fdb2f34ba9",
-        "name": "Tank reading",
-        "query": "INSERT INTO public.tank_log (user_id, water_lv, created) \nVALUES ($1, $2, now()) \nRETURNING water_lv::integer AS tank, user_id;",
+        "z": "e008e12984f593c5",
+        "name": "Tank logging",
+        "query": "INSERT INTO public.tank_log (user_id, water_lv, created) VALUES ($1, $2, now());",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 610,
+        "x": 530,
         "y": 100,
         "wires": [
-            [
-                "af2ecd0e78d70efa"
-            ]
+            []
         ]
     },
     {
-        "id": "194454707aa892f1",
-        "type": "mqtt in",
-        "z": "dcda64fdb2f34ba9",
-        "name": "Tank (legacy)",
-        "topic": "plant/+/tank",
-        "qos": "2",
-        "datatype": "utf8",
-        "broker": "6d08acfb402d5b2b",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 170,
-        "y": 140,
-        "wires": [
-            [
-                "274a590c48a58780"
-            ]
-        ]
-    },
-    {
-        "id": "af2ecd0e78d70efa",
+        "id": "8e7ee71b3b034fc2",
         "type": "function",
-        "z": "dcda64fdb2f34ba9",
-        "name": "Tank → dashboard",
-        "func": "const row = msg.payload[0];\n\n//OUTPUT 1: dashboard\nif (!Number.isInteger(row?.tank)) return null;\n\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, owner] of Object.entries(sessions)) {\n    if (owner === String(row.user_id)) {\n        node.send({payload: row.tank, _client: {socketId}});\n    }\n}\n\n//OUTPUT2 : mực nước thấp thì gửi meo\nconst alerted = flow.get('tankAlerted') || {};\nconst userId = String(row.user_id);\n\nif (row.tank < 15 && !alerted[userId]) {\n    alerted[userId] = true;              // đánh dấu đã gửi\n    node.send([null, {\n        userId,\n        level: row.tank,\n        params: [row.user_id]            // tham số $1 cho Postgres\n    }]);\n} else if (row.tank >= 20) {\n    delete alerted[userId];              // mực đã hồi phục, cho phép báo lại\n}\nflow.set('tankAlerted', alerted);\n\nreturn null;",
+        "z": "e008e12984f593c5",
+        "name": "Live tank → dashboard",
+        "func": "const level = msg.payload?.water;\nconst ownerId = msg.params?.[0];\nif (!Number.isInteger(level) || !ownerId) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, owner] of Object.entries(sessions)) {\n    if (owner === String(ownerId)) {\n        node.send({payload: level, _client: {socketId}});\n    }\n}\n\n//OUTPUT2 : mực nước thấp thì gửi meo\nconst alerted = flow.get('tankAlerted') || {};\nconst userId = String(level.user_id);\n\nif (level.tank < 20 && !alerted[userId]) {\n    alerted[userId] = true;              // đánh dấu đã gửi\n    node.send([null, {\n        userId,\n        level: level.tank,\n        params: [level.user_id]            // tham số $1 cho Postgres\n    }]);\n} else if (level.tank >= 20) {\n    delete alerted[userId];              // mực đã hồi phục, cho phép báo lại\n}\nflow.set('tankAlerted', alerted);\n\nreturn null;",
         "outputs": 2,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 650,
+        "x": 550,
         "y": 200,
         "wires": [
             [
-                "504212b78e0a0d51",
-                "cc724f57abddf6d1"
+                "eb39418d5f621ef4",
+                "d23aeb492f494893",
+                "341a7555836a6950"
             ],
             [
-                "ded599896510fde1"
+                "89be68e8f9f64da8"
             ]
         ]
     },
     {
-        "id": "99823e0da98671b2",
+        "id": "f3b910bf83cf011c",
         "type": "mqtt in",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "ESP32 soil history",
         "topic": "soil/history",
         "qos": "2",
@@ -1966,18 +1912,18 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 160,
-        "y": 540,
+        "x": 150,
+        "y": 440,
         "wires": [
             [
-                "746e7a078215abf6"
+                "eee8c2924dfdeac7"
             ]
         ]
     },
     {
-        "id": "746e7a078215abf6",
+        "id": "eee8c2924dfdeac7",
         "type": "function",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "Cache latest soil sample",
         "func": "const moist = msg.payload?.soil;\nconst owner = env.get('GROUP3_USER_ID');\nif (msg.retain || !owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nflow.set('latestSoil', {owner, moist, received: Date.now()});\nreturn null;",
         "outputs": 1,
@@ -1986,17 +1932,17 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 430,
-        "y": 540,
+        "x": 420,
+        "y": 440,
         "wires": [
             []
         ]
     },
     {
-        "id": "6a5c9120704d55d4",
+        "id": "a61f72fbac395b1a",
         "type": "inject",
-        "z": "dcda64fdb2f34ba9",
-        "name": "Hourly soil log",
+        "z": "e008e12984f593c5",
+        "name": "Soil log every 10 seconds (demo)",
         "props": [
             {
                 "p": "payload"
@@ -2006,63 +1952,63 @@
                 "vt": "str"
             }
         ],
-        "repeat": "",
-        "crontab": "0 * * * *",
+        "repeat": "10",
+        "crontab": "",
         "once": false,
         "onceDelay": "2",
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 160,
-        "y": 600,
+        "x": 150,
+        "y": 500,
         "wires": [
             [
-                "d9c789f797cda59c"
+                "d8ec9d5f259e8007"
             ]
         ]
     },
     {
-        "id": "d9c789f797cda59c",
+        "id": "d8ec9d5f259e8007",
         "type": "function",
-        "z": "dcda64fdb2f34ba9",
-        "name": "Prepare hourly soil reading",
-        "func": "const sample = flow.get('latestSoil');\nconst hour = Math.floor(Date.now() / 3600000) * 3600000;\nif (!sample || sample.owner !== env.get('GROUP3_USER_ID') || sample.received < hour - 3600000) return null;\nmsg.params = [sample.owner, sample.moist, new Date(hour).toISOString()];\nreturn msg;",
+        "z": "e008e12984f593c5",
+        "name": "Prepare 10-second soil reading",
+        "func": "const sample = flow.get('latestSoil');\nconst now = Date.now();\nconst interval = Math.floor(now / 10000) * 10000;\nif (!sample || sample.owner !== env.get('GROUP3_USER_ID') || sample.received < now - 20000) return null;\nmsg.params = [sample.owner, sample.moist, new Date(interval).toISOString()];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 420,
-        "y": 600,
+        "x": 410,
+        "y": 500,
         "wires": [
             [
-                "956c1af302d40177"
+                "4929e1c321706ff0"
             ]
         ]
     },
     {
-        "id": "956c1af302d40177",
+        "id": "4929e1c321706ff0",
         "type": "postgresql",
-        "z": "dcda64fdb2f34ba9",
-        "name": "Insert hourly moisture",
+        "z": "e008e12984f593c5",
+        "name": "Insert 10-second moisture (demo)",
         "query": "INSERT INTO public.moisture_log (user_id, moist, created)\nSELECT $1, $2, $3\nWHERE NOT EXISTS (\n    SELECT 1 FROM public.moisture_log\n    WHERE user_id = $1 AND created = $3\n) RETURNING user_id;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 680,
-        "y": 600,
+        "x": 670,
+        "y": 500,
         "wires": [
             [
-                "e91fc5b89c191665"
+                "3e3a9e270d97f031"
             ]
         ]
     },
     {
-        "id": "277b2625c4c40f6e",
+        "id": "cc37968b9fabfab0",
         "type": "mqtt in",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "ESP32 trạng thái đèn",
         "topic": "led/state",
         "qos": "2",
@@ -2072,31 +2018,31 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 160,
-        "y": 620,
+        "x": 150,
+        "y": 560,
         "wires": [
             [
-                "20f3b7d5de250488"
+                "33a8c5eed78bd804"
             ]
         ]
     },
     {
-        "id": "e91fc5b89c191665",
+        "id": "3e3a9e270d97f031",
         "type": "link out",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "Soil history: insert",
         "mode": "link",
         "links": [
-            "67cbe96426aafd15"
+            "89375841482efb8c"
         ],
-        "x": 840,
-        "y": 640,
+        "x": 845,
+        "y": 500,
         "wires": []
     },
     {
-        "id": "3c1d003e4fb412a0",
+        "id": "cba174bd92f547f4",
         "type": "mqtt in",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "ESP32: sự kiện tưới",
         "topic": "event",
         "qos": "2",
@@ -2106,54 +2052,62 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 160,
-        "y": 760,
+        "x": 150,
+        "y": 660,
         "wires": [
             [
-                "ea588ade1172e5f8"
+                "39031eccda4bf3e8"
             ]
         ]
     },
     {
-        "id": "ea588ade1172e5f8",
+        "id": "39031eccda4bf3e8",
         "type": "function",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "Thông báo tưới",
-        "func": "if (msg.retain) return null;\nlet setting;\nswitch (msg.payload?.event) {\n    case \"soil_dry\": setting = \"PUSHSAFER_SOIL_DRY_URL\"; break;\n    case \"watering_success\": setting = \"PUSHSAFER_WATERING_SUCCESS_URL\"; break;\n    default: return null;\n}\nconst url = env.get(setting);\nif (!url) {\n    node.warn(\"Thiếu URL: \" + setting);\n    return null;\n}\nreturn {url};",
+        "func": "if (msg.retain) return null;\nconst event = msg.payload?.event;\nif (typeof event !== 'string' || !event) return null;\nif (flow.get('lastPushEvent') === event) return null;\n\nlet setting;\nswitch (event) {\n    case 'soil_dry': setting = 'PUSHSAFER_SOIL_DRY_URL'; break;\n    case 'watering_success': setting = 'PUSHSAFER_WATERING_SUCCESS_URL'; break;\n    default:\n        flow.set('lastPushEvent', event);\n        return null;\n}\nconst url = env.get(setting);\nif (!url) {\n    node.warn('Thiếu URL: ' + setting);\n    return null;\n}\nflow.set('lastPushEvent', event);\nreturn {url};",
         "outputs": 1,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 420,
-        "y": 760,
+        "x": 410,
+        "y": 660,
         "wires": [
             [
-                "d610360aefbbdf29"
+                "127cdeba77de4e86"
             ]
         ]
     },
     {
-        "id": "d610360aefbbdf29",
+        "id": "127cdeba77de4e86",
         "type": "http request",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "Pushsafer HTTP",
         "method": "GET",
         "ret": "txt",
+        "paytoqs": "ignore",
         "url": "",
-        "x": 710,
-        "y": 760,
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 700,
+        "y": 660,
         "wires": [
             [
-                "d6eca5f834342d77"
+                "dcefe464eefe49be"
             ]
         ]
     },
     {
-        "id": "d6eca5f834342d77",
+        "id": "dcefe464eefe49be",
         "type": "debug",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "debug 8",
         "active": true,
         "tosidebar": true,
@@ -2163,14 +2117,47 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 810,
-        "y": 800,
+        "x": 800,
+        "y": 700,
         "wires": []
     },
     {
-        "id": "30630d3b28364668",
+        "id": "b325437f23f877b5",
+        "type": "function",
+        "z": "e008e12984f593c5",
+        "name": "Live soil from plant/telemetry",
+        "func": "if (msg.topic !== 'plant/telemetry') return null;\nconst moist = msg.payload?.soil;\nconst owner = env.get('GROUP3_USER_ID');\nif (!owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, userId] of Object.entries(sessions)) {\n    if (userId === String(owner)) {\n        node.send({payload: moist, _client: {socketId}});\n    }\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 60,
+        "wires": [
+            [
+                "5a2ba63af1276c39"
+            ]
+        ]
+    },
+    {
+        "id": "5a2ba63af1276c39",
+        "type": "link out",
+        "z": "e008e12984f593c5",
+        "name": "Soil from plant/telemetry → Statistic",
+        "mode": "link",
+        "links": [
+            "90cf9f9d8e707dde"
+        ],
+        "x": 675,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "79fb7cbe827db9c7",
         "type": "e-mail",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "server": "smtp.gmail.com",
         "port": "465",
         "authtype": "BASIC",
@@ -2180,34 +2167,34 @@
         "tls": true,
         "name": "",
         "dname": "email",
-        "x": 830,
-        "y": 280,
+        "x": 1230,
+        "y": 320,
         "wires": []
     },
     {
-        "id": "ded599896510fde1",
+        "id": "89be68e8f9f64da8",
         "type": "postgresql",
-        "z": "dcda64fdb2f34ba9",
+        "z": "e008e12984f593c5",
         "name": "",
         "query": "SELECT email \nFROM public.user_data\nWHERE user_id = $1\nLIMIT 1;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 450,
-        "y": 280,
+        "x": 870,
+        "y": 320,
         "wires": [
             [
-                "0a28c26a5159f33a",
-                "78ef9de9f57f7bd9"
+                "1df41d8fb0668466",
+                "c11fd995e62ed755"
             ]
         ]
     },
     {
-        "id": "0a28c26a5159f33a",
+        "id": "1df41d8fb0668466",
         "type": "function",
-        "z": "dcda64fdb2f34ba9",
-        "name": "function 2",
+        "z": "e008e12984f593c5",
+        "name": "send mail",
         "func": "const email = msg.payload.email;\nmsg.to = email;\nmsg.topic = \"Cảnh báo mực nước thấp.\";\nmsg.payload = \"Mực trong bồn hiện thấp hơn ngưỡng 15%.\";\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
@@ -2215,19 +2202,19 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 660,
-        "y": 280,
+        "x": 1070,
+        "y": 320,
         "wires": [
             [
-                "30630d3b28364668"
+                "79fb7cbe827db9c7"
             ]
         ]
     },
     {
-        "id": "78ef9de9f57f7bd9",
+        "id": "c11fd995e62ed755",
         "type": "debug",
-        "z": "dcda64fdb2f34ba9",
-        "name": "debug 9",
+        "z": "e008e12984f593c5",
+        "name": "debug 7",
         "active": true,
         "tosidebar": true,
         "console": false,
@@ -2235,14 +2222,14 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 640,
-        "y": 360,
+        "x": 1050,
+        "y": 400,
         "wires": []
     },
     {
-        "id": "c0143bf82dade17e",
+        "id": "0403ba213518dd19",
         "type": "ui-chart",
-        "z": "ea48b5e906c2ed26",
+        "z": "735026642007d450",
         "group": "6e4586dcdde3f173",
         "name": "",
         "label": "Moist history",
@@ -2269,8 +2256,8 @@
         "pointShape": "circle",
         "pointRadius": 4,
         "showLegend": true,
-        "removeOlder": "24",
-        "removeOlderUnit": "3600",
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
         "removeOlderPoints": "",
         "colors": [
             "#0095ff",
@@ -2295,16 +2282,16 @@
         "height": "6",
         "className": "",
         "interpolation": "linear",
-        "x": 1010,
-        "y": 500,
+        "x": 970,
+        "y": 280,
         "wires": [
             []
         ]
     },
     {
-        "id": "a2d790b59854229d",
+        "id": "7dc97356a4e75994",
         "type": "ui-gauge",
-        "z": "ea48b5e906c2ed26",
+        "z": "735026642007d450",
         "name": "",
         "group": "c405dcc16b0df778",
         "order": 1,
@@ -2368,74 +2355,9 @@
         ]
     },
     {
-        "id": "67cbe96426aafd15",
-        "type": "link in",
-        "z": "ea48b5e906c2ed26",
-        "name": "Refresh soil history",
-        "links": [
-            "7c8ebd497f70d40f",
-            "e91fc5b89c191665"
-        ],
-        "x": 120,
-        "y": 500,
-        "wires": [
-            [
-                "0c1c723902a7fd5a"
-            ]
-        ]
-    },
-    {
-        "id": "0c1c723902a7fd5a",
-        "type": "function",
-        "z": "ea48b5e906c2ed26",
-        "name": "Select history viewer",
-        "func": "const sessions = global.get('tankSessions') || {};\nif (msg.payload === 'change' && msg.name === 'Statistic') {\n    const owner = sessions[msg._client?.socketId];\n    if (owner) return {params: [owner], _client: msg._client};\n} else if (Array.isArray(msg.payload) && msg.payload[0]?.user_id != null) {\n    const owner = String(msg.payload[0].user_id);\n    for (const [socketId, user] of Object.entries(sessions)) {\n        if (user === owner) node.send({params: [owner], _client: {socketId}});\n    }\n}\nreturn null;",
-        "outputs": 1,
-        "x": 310,
-        "y": 500,
-        "wires": [
-            [
-                "829ebc5d54ece11c"
-            ]
-        ]
-    },
-    {
-        "id": "829ebc5d54ece11c",
-        "type": "postgresql",
-        "z": "ea48b5e906c2ed26",
-        "name": "Soil history: 24 hours",
-        "query": "SELECT created, moist\nFROM public.moisture_log\nWHERE user_id = $1 AND created > now() - interval '24 hours' AND created <= now()\nORDER BY created ASC;",
-        "postgreSQLConfig": "989864e47a43aaf0",
-        "split": false,
-        "rowsPerMsg": 1,
-        "outputs": 1,
-        "x": 550,
-        "y": 500,
-        "wires": [
-            [
-                "4a17076804b3686c"
-            ]
-        ]
-    },
-    {
-        "id": "4a17076804b3686c",
-        "type": "function",
-        "z": "ea48b5e906c2ed26",
-        "name": "Hourly chart points",
-        "func": "if (global.get('tankSessions')?.[msg._client?.socketId] !== msg.params[0]) return null;\nconst points = [];\nlet previous;\nfor (const row of msg.payload) {\n    const x = new Date(row.created).getTime();\n    if (x - previous >= 7200000) points.push({x: previous + 3600000, y: null});\n    points.push({x, y: row.moist == null ? null : Number(row.moist)});\n    previous = x;\n}\nmsg.topic = 'Độ ẩm đất';\nmsg.payload = points;\nreturn msg;",
-        "outputs": 1,
-        "x": 790,
-        "y": 500,
-        "wires": [
-            [
-                "c0143bf82dade17e"
-            ]
-        ]
-    },
-    {
-        "id": "fa43e8fec232f258",
+        "id": "dde1f32ed133afb0",
         "type": "ui-gauge",
-        "z": "ea48b5e906c2ed26",
+        "z": "735026642007d450",
         "name": "",
         "group": "a266b01684e9d85a",
         "order": 1,
@@ -2486,101 +2408,111 @@
         "styleRounded": true,
         "styleGlow": false,
         "className": "",
-        "x": 900,
-        "y": 240,
+        "x": 300,
+        "y": 160,
         "wires": [
             []
         ]
     },
     {
-        "id": "eb9c4db6071d3e25",
-        "type": "function",
-        "z": "ea48b5e906c2ed26",
-        "name": "TIMF USER",
-        "func": "const sessions = global.get('tankSessions') || {};\nfor (const owner of new Set(Object.values(sessions))) {\n    node.send({params: [owner]});\n}\nreturn null;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 490,
-        "y": 240,
+        "id": "e6656a2895f0d2b7",
+        "type": "link in",
+        "z": "735026642007d450",
+        "name": "Live tank level from ESP32",
+        "links": [
+            "341a7555836a6950"
+        ],
+        "x": 130,
+        "y": 160,
         "wires": [
             [
-                "7580bc3c92cc811a"
+                "dde1f32ed133afb0"
             ]
         ]
     },
     {
-        "id": "7580bc3c92cc811a",
+        "id": "89375841482efb8c",
+        "type": "link in",
+        "z": "735026642007d450",
+        "name": "Refresh soil history",
+        "links": [
+            "2a54aadece99a3e3",
+            "3e3a9e270d97f031"
+        ],
+        "x": 130,
+        "y": 280,
+        "wires": [
+            [
+                "95ce16f4eb83db61"
+            ]
+        ]
+    },
+    {
+        "id": "95ce16f4eb83db61",
+        "type": "function",
+        "z": "735026642007d450",
+        "name": "Select history viewer",
+        "func": "const sessions = global.get('tankSessions') || {};\nif (msg.payload === 'change' && msg.name === 'Statistic') {\n    const owner = sessions[msg._client?.socketId];\n    if (owner) return {params: [owner], _client: msg._client};\n} else if (Array.isArray(msg.payload) && msg.payload[0]?.user_id != null) {\n    const owner = String(msg.payload[0].user_id);\n    for (const [socketId, user] of Object.entries(sessions)) {\n        if (user === owner) node.send({params: [owner], _client: {socketId}});\n    }\n}\nreturn null;",
+        "outputs": 1,
+        "x": 320,
+        "y": 280,
+        "wires": [
+            [
+                "2f60e0f2f463307b"
+            ]
+        ]
+    },
+    {
+        "id": "2f60e0f2f463307b",
         "type": "postgresql",
-        "z": "ea48b5e906c2ed26",
-        "name": "",
-        "query": "SELECT water_lv::integer AS tank, user_id FROM public.tank_log WHERE user_id = $1 ORDER BY created DESC LIMIT 1;",
+        "z": "735026642007d450",
+        "name": "Soil history: last 10 minutes (demo)",
+        "query": "SELECT created, moist\nFROM public.moisture_log\nWHERE user_id = $1 AND created > now() - interval '10 minutes' AND created <= now()\nORDER BY created ASC;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 710,
-        "y": 240,
+        "x": 560,
+        "y": 280,
         "wires": [
             [
-                "692d2aa2c5a561e9"
+                "003525f7794b06b5"
             ]
         ]
     },
     {
-        "id": "e8fd0cdcf7915ecc",
-        "type": "inject",
-        "z": "ea48b5e906c2ed26",
-        "name": "Lấy data từ postgres",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "30",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "2",
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 220,
-        "y": 240,
-        "wires": [
-            [
-                "eb9c4db6071d3e25"
-            ]
-        ]
-    },
-    {
-        "id": "692d2aa2c5a561e9",
+        "id": "003525f7794b06b5",
         "type": "function",
-        "z": "ea48b5e906c2ed26",
-        "name": "Tank → Statistic",
-        "func": "const row = msg.payload[0];\nif (!Number.isInteger(row?.tank)) return null;\nconst sessions = global.get('tankSessions') || {};\nfor (const [socketId, owner] of Object.entries(sessions)) {\n    if (owner === String(row.user_id)) {\n        node.send({payload: row.tank, _client: {socketId}});\n    }\n}\nreturn null;",
+        "z": "735026642007d450",
+        "name": "10-second chart points",
+        "func": "if (global.get('tankSessions')?.[msg._client?.socketId] !== msg.params[0]) return null;\nconst points = [];\nlet previous;\nfor (const row of msg.payload) {\n    const x = new Date(row.created).getTime();\n    const y = row.moist == null ? null : Number(row.moist);\n    if (!Number.isFinite(x) || (y !== null && (!Number.isFinite(y) || y < 0 || y > 100))) continue;\n    if (previous !== undefined && x - previous >= 20000) points.push({x: previous + 10000, y: null});\n    points.push({x, y});\n    previous = x;\n}\nmsg.topic = 'Độ ẩm đất';\nmsg.payload = points;\nreturn msg;",
         "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 870,
-        "y": 180,
+        "x": 800,
+        "y": 280,
         "wires": [
             [
-                "fa43e8fec232f258"
+                "0403ba213518dd19"
             ]
         ]
     },
     {
-        "id": "a07fb6a4f571dace",
+        "id": "90cf9f9d8e707dde",
+        "type": "link in",
+        "z": "735026642007d450",
+        "name": "Soil from plant/telemetry",
+        "links": [
+            "5a2ba63af1276c39"
+        ],
+        "x": 120,
+        "y": 60,
+        "wires": [
+            [
+                "7dc97356a4e75994"
+            ]
+        ]
+    },
+    {
+        "id": "5252bb6b9dbf457a",
         "type": "global-config",
         "env": [],
         "modules": {
