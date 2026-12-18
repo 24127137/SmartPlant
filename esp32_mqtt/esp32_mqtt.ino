@@ -134,9 +134,7 @@ void loop() {
     publishHistory();
   }
 
-  if (!RELAYRunning || mqtt.connected()) {
-    maintainConnection();
-  }
+  maintainConnection();
 
   delay(10);
 }

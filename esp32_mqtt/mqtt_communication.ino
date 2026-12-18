@@ -55,7 +55,6 @@ void maintainConnection() {
     if (millis() - lastReconnect >= 10000UL) {
       lastReconnect = millis();
       Serial.println("Reconnecting WiFi...");
-      WiFi.disconnect();
       WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
     }
     return;
@@ -79,7 +78,9 @@ void maintainConnection() {
   }
 
   Serial.println("MQTT connected");
-  mqtt.subscribe(TOPIC_LED_SET);
+  if (!mqtt.subscribe(TOPIC_LED_SET)) {
+    Serial.println("MQTT subscribe failed");
+  }
   publishMessage(TOPIC_LED_STATE, ledEnabled ? "ON" : "OFF", true);
   publishTelemetry();
 }
