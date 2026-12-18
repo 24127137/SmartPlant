@@ -2,10 +2,11 @@
 #include <PubSubClient.h>
 
 // Set these to the Wi-Fi network and the broker host reachable by the ESP32.
-const char *WIFI_SSID = "YOUR_WIFI_SSID";
-const char *WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
-const char *MQTT_SERVER = "192.168.1.100"; // ```hostname -I```
+const char *WIFI_SSID = "genie";
+const char *WIFI_PASSWORD = "khongco4ga";
+const char *MQTT_SERVER = "192.168.187.72"; // ```hostname -I```
 const uint16_t MQTT_PORT = 1883;
+
 
 
 #define SOIL_PIN 34
