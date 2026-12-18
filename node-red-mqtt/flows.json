@@ -2093,13 +2093,13 @@
         "id": "tank-email-query",
         "type": "postgresql",
         "z": "74a61dd6ef64ec95",
-        "name": "Get email for low tank alert",
+        "name": "",
         "query": "SELECT email\nFROM public.user_data\nWHERE user_id = $1\nLIMIT 1;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 860,
+        "x": 810,
         "y": 280,
         "wires": [
             [
