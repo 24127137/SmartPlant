@@ -1711,8 +1711,8 @@
         "className": "{{msg.payload}}",
         "value": "payload",
         "valueType": "msg",
-        "x": 410,
-        "y": 560,
+        "x": 420,
+        "y": 400,
         "wires": []
     },
     {
@@ -1850,7 +1850,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 150,
-        "y": 440,
+        "y": 500,
         "wires": [
             [
                 "3195dd545579b6a8"
@@ -1861,62 +1861,15 @@
         "id": "3195dd545579b6a8",
         "type": "function",
         "z": "74a61dd6ef64ec95",
-        "name": "Cache latest soil sample",
-        "func": "const moist = msg.payload?.soil;\nconst owner = global.get('currentUserId');\nif (msg.retain || !owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\nflow.set('latestSoil', {owner, moist, received: Date.now()});\nreturn null;",
+        "name": "Validate soil sample for DB",
+        "func": "if (msg.topic !== 'soil/history' || msg.retain) return null;\nconst moist = msg.payload?.soil;\nconst owner = global.get('currentUserId');\nif (!owner || !Number.isInteger(moist) || moist < 0 || moist > 100) return null;\n\nconst now = Date.now();\nconst last = flow.get('lastSoilInsert') || null;\nif (last && last.owner === String(owner) && last.moist === moist && now - last.received < 5000) {\n    return null;\n}\nflow.set('lastSoilInsert', {owner: String(owner), moist, received: now});\nmsg.params = [owner, moist, new Date(now).toISOString()];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 420,
-        "y": 440,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "ff9313feb10d4a87",
-        "type": "inject",
-        "z": "74a61dd6ef64ec95",
-        "name": "Soil log every 10 seconds (demo)",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "10",
-        "crontab": "",
-        "once": false,
-        "onceDelay": "2",
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 150,
-        "y": 500,
-        "wires": [
-            [
-                "0212624576518727"
-            ]
-        ]
-    },
-    {
-        "id": "0212624576518727",
-        "type": "function",
-        "z": "74a61dd6ef64ec95",
-        "name": "Prepare 10-second soil reading",
-        "func": "const sample = flow.get('latestSoil');\nconst now = Date.now();\nconst interval = Math.floor(now / 10000) * 10000;\nif (!sample || sample.owner !== global.get('currentUserId') || sample.received < now - 20000) return null;\nmsg.params = [sample.owner, sample.moist, new Date(interval).toISOString()];\nreturn msg;",
-        "outputs": 1,
-        "timeout": 0,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 410,
+        "x": 400,
         "y": 500,
         "wires": [
             [
@@ -1928,8 +1881,8 @@
         "id": "ab92457f955c6acc",
         "type": "postgresql",
         "z": "74a61dd6ef64ec95",
-        "name": "Insert 10-second moisture (demo)",
-        "query": "INSERT INTO public.moisture_log (user_id, moist, created)\nSELECT $1, $2, $3\nWHERE NOT EXISTS (\n    SELECT 1 FROM public.moisture_log\n    WHERE user_id = $1 AND created = $3\n) RETURNING user_id;",
+        "name": "Insert valid soil sample",
+        "query": "INSERT INTO public.moisture_log (user_id, moist, created)\nSELECT $1, $2, $3\nWHERE NOT EXISTS (\n    SELECT 1 FROM public.moisture_log\n    WHERE user_id = $1\n      AND moist = $2\n      AND created >= ($3::timestamp - interval '5 seconds')\n      AND created <= ($3::timestamp + interval '5 seconds')\n) RETURNING user_id;",
         "postgreSQLConfig": "989864e47a43aaf0",
         "split": false,
         "rowsPerMsg": 1,
@@ -1955,8 +1908,8 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 150,
-        "y": 560,
+        "x": 160,
+        "y": 400,
         "wires": [
             [
                 "c872cd8691dff0bb"
@@ -2034,7 +1987,7 @@
         "authType": "",
         "senderr": false,
         "headers": [],
-        "x": 700,
+        "x": 620,
         "y": 660,
         "wires": [
             [
@@ -2146,8 +2099,8 @@
         "split": false,
         "rowsPerMsg": 1,
         "outputs": 1,
-        "x": 870,
-        "y": 320,
+        "x": 860,
+        "y": 280,
         "wires": [
             [
                 "tank-email-format",
@@ -2167,8 +2120,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 1070,
-        "y": 320,
+        "x": 1120,
+        "y": 280,
         "wires": [
             [
                 "tank-email-send"
@@ -2188,7 +2141,7 @@
         "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 1050,
+        "x": 1100,
         "y": 400,
         "wires": []
     },
